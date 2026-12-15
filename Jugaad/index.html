@@ -1,0 +1,3092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jugaad Bazar — Becho Aasani Se, Kharido Jugaad Se.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2537;
+      --tangerine: #FF5E1A;
+      --amber: #FF9E1B;
+      --teal: #00B392;
+      --purple: #6B4FD6;
+      --bg: #F7F9FC;
+      --white: #FFFFFF;
+      --ink: #14202E;
+      --muted: #5A6778;
+      --line: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 8px 26px rgba(15, 37, 55, 0.07);
+      --shadow-lg: 0 18px 44px rgba(15, 37, 55, 0.16);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-h {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== TOP UTILITY BAR ===== */
+    .util-bar {
+      background: var(--navy);
+      color: #D2DCE8;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .util-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .util-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 179, 146, 0.16);
+      color: #4CE2C6;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      margin-right: 8px;
+    }
+
+    /* ===== STICKY HEADER ===== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(15, 37, 55, 0.04);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+    .grad-jugaad {
+      background: linear-gradient(90deg, #0F2537 0%, #00B392 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grad-jugaad-dark {
+      background: linear-gradient(90deg, #FFFFFF 0%, #00B392 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grad-bazar {
+      background: linear-gradient(90deg, #FF9E1B 0%, #FF5E1A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box:focus-within {
+      border-color: var(--tangerine);
+      box-shadow: 0 0 0 3px rgba(255, 94, 26, 0.14);
+    }
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 10px 14px;
+      outline: none;
+      font-size: 14.5px;
+    }
+    .search-box button {
+      border: 0;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 0 18px;
+      transition: background 0.15s;
+    }
+    .search-box button:hover { background: #183954; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { background: var(--bg); border-color: var(--line); }
+    .badge-num {
+      background: rgba(255, 94, 26, 0.12);
+      color: var(--tangerine);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .acc-btn {
+      border-color: var(--line);
+      background: var(--bg);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+    .plan-chip {
+      background: var(--teal);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .sell-cta {
+      border: 0;
+      background: linear-gradient(135deg, var(--amber), var(--tangerine));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      white-space: nowrap;
+      box-shadow: 0 5px 15px rgba(255, 94, 26, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .sell-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 20px rgba(255, 94, 26, 0.36);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(125deg, var(--navy) 52%, #123D54 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding-top: 52px;
+      padding-bottom: 66px;
+    }
+    .hero-eyebrow {
+      color: #6CE4CE;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.06;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--tangerine); }
+    .hero p {
+      color: #CFDCE8;
+      font-size: 16.5px;
+      max-width: 34em;
+      margin-bottom: 26px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      border: 0;
+      background: linear-gradient(135deg, var(--amber), var(--tangerine));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(255, 94, 26, 0.3);
+      transition: transform 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-outline-light {
+      border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.06);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.16); }
+
+    .hero-visual { position: relative; }
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mosaic img {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #1B3B54;
+      border: 2px solid rgba(255,255,255,0.14);
+    }
+    .mosaic img:nth-child(odd) { transform: translateY(-10px); }
+    .mosaic img:nth-child(even) { transform: translateY(10px); }
+    .float-badge {
+      position: absolute;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      line-height: 1.2;
+    }
+    .float-badge b {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+    }
+    .float-badge span { font-size: 12.5px; color: var(--muted); }
+    .fb-left { left: -14px; bottom: 24px; }
+    .fb-right { right: -10px; top: 10px; }
+
+    /* ===== CATEGORY STRIP & TRUST PILLARS ===== */
+    .cat-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      margin-top: -28px;
+      position: relative;
+      z-index: 5;
+    }
+    .cat-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .cat-card:hover, .cat-card.active {
+      border-color: var(--tangerine);
+      transform: translateY(-2px);
+    }
+    .cat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .cat-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cat-card b {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .cat-card small { font-size: 12px; color: var(--muted); }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 26px 0 30px;
+    }
+    .trust-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .trust-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+    .trust-item b {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    /* ===== MARKETPLACE LAYOUT ===== */
+    .market-layout {
+      display: grid;
+      grid-template-columns: 255px 1fr;
+      gap: 24px;
+      padding-bottom: 48px;
+      scroll-margin-top: 90px;
+    }
+    .sidebar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      align-self: start;
+      position: sticky;
+      top: 90px;
+      box-shadow: var(--shadow);
+    }
+    .sidebar h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 18px 0 8px;
+    }
+    .sidebar h3:first-child { margin-top: 0; }
+    .check-list label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .check-list input { accent-color: var(--tangerine); width: 16px; height: 16px; }
+    .check-list small { margin-left: auto; color: var(--muted); font-size: 12px; }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--navy);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--tangerine); cursor: pointer; }
+
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .feed-header h2 { font-size: 24px; color: var(--navy); }
+    .feed-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .feed-controls .field-select { width: auto; }
+    .mobile-filter-btn { display: none; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .p-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .p-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--navy);
+      box-shadow: var(--shadow-lg);
+    }
+    .p-img-wrap {
+      aspect-ratio: 4 / 3;
+      background: #E9EFF6;
+      position: relative;
+      overflow: hidden;
+    }
+    .p-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .p-card:hover .p-img-wrap img { transform: scale(1.03); }
+    .p-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      color: var(--white);
+      background: var(--teal);
+    }
+    .p-badge.used { background: var(--tangerine); }
+    .p-promo {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--purple);
+      color: var(--white);
+    }
+    .p-save-pct {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 37, 55, 0.86);
+      color: #6CE4CE;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+    .p-sold-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 37, 55, 0.72);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.12em;
+    }
+    .p-wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      color: var(--tangerine);
+      font-size: 17px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      z-index: 2;
+      display: grid;
+      place-items: center;
+    }
+    .p-body { padding: 13px 14px 15px; flex: 1; display: flex; flex-direction: column; }
+    .p-price {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      color: var(--navy);
+    }
+    .p-price s {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .p-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 4px 0 6px;
+      line-height: 1.35;
+    }
+    .p-meta { font-size: 12.5px; color: var(--muted); margin-top: auto; }
+
+    /* ===== PAGINATION ===== */
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: all 0.15s;
+    }
+    .page-btn:hover { border-color: var(--navy); }
+    .page-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .page-btn.show-all {
+      border-color: var(--tangerine);
+      color: var(--tangerine);
+    }
+    .page-btn.show-all.active {
+      background: var(--tangerine);
+      color: var(--white);
+    }
+
+    /* ===== GENERIC SECTIONS ===== */
+    .section { padding: 54px 0; }
+    .section-white {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title { font-size: 30px; color: var(--navy); margin-bottom: 8px; }
+    .section-lead { color: var(--muted); max-width: 46em; margin-bottom: 26px; font-size: 15.5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .section-white .info-card { background: var(--bg); box-shadow: none; }
+    .info-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .info-card h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+    .info-card p { font-size: 14.5px; color: var(--muted); }
+
+    .step-list { list-style: none; }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+      color: #2A3848;
+    }
+    .step-list li b {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    /* ===== MEMBERSHIP SECTION ===== */
+    .mem-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .seg-btn.cycle-active {
+      background: var(--tangerine);
+      color: var(--white);
+    }
+    .save-pill {
+      background: var(--teal);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .plan-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s;
+    }
+    .plan-card:hover { transform: translateY(-3px); }
+    .plan-card.popular {
+      border-color: var(--tangerine);
+      box-shadow: 0 14px 34px rgba(255, 94, 26, 0.14);
+    }
+    .plan-card.is-active {
+      border-color: var(--teal);
+      box-shadow: 0 14px 34px rgba(0, 179, 146, 0.16);
+    }
+    .plan-ribbon {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: linear-gradient(135deg, var(--amber), var(--tangerine));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .plan-ribbon.active-rib { background: var(--teal); }
+    .plan-name { font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 10px 0 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .plan-price {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      color: var(--navy);
+    }
+    .plan-period { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .plan-strike { font-size: 14px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+    .plan-features { list-style: none; margin-bottom: 22px; flex: 1; }
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: #2B3949;
+      margin-bottom: 9px;
+    }
+    .plan-features li::before {
+      content: "✓";
+      color: var(--teal);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ===== FAQ & BOTTOM CTA ===== */
+    .faq-wrap { max-width: 820px; margin: 0 auto; }
+    details.faq-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    details.faq-item p { color: var(--muted); margin-top: 8px; font-size: 14.5px; }
+
+    .cta-banner {
+      background: linear-gradient(125deg, var(--amber) 0%, var(--tangerine) 100%);
+      color: var(--white);
+      border-radius: 22px;
+      padding: 34px 36px;
+      margin: 10px auto 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 32px rgba(255, 94, 26, 0.25);
+    }
+    .cta-banner h2 { font-size: 28px; margin-bottom: 4px; }
+    .cta-banner p { color: rgba(255,255,255,0.92); font-size: 15.5px; }
+    .btn-navy {
+      border: 0;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 12px;
+    }
+    .btn-navy:hover { background: #173752; }
+
+    /* ===== FOOTER ===== */
+    footer.site-footer {
+      background: var(--navy);
+      color: #B9C8D9;
+      padding: 46px 0 24px;
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 28px;
+    }
+    .site-footer h4 {
+      color: var(--white);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .site-footer a, .footer-link {
+      display: block;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      color: #B9C8D9;
+      text-align: left;
+      font-size: 14px;
+    }
+    .site-footer a:hover, .footer-link:hover { color: var(--amber); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      margin-top: 30px;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #8EA3B8;
+    }
+
+    /* ===== BUTTONS & UTILITIES ===== */
+    .btn {
+      border: 1.5px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--bg); }
+    .btn.solid-navy { background: var(--navy); color: var(--white); }
+    .btn.solid-navy:hover { background: #173752; }
+    .btn.solid-orange {
+      background: linear-gradient(135deg, var(--amber), var(--tangerine));
+      border-color: var(--tangerine);
+      color: var(--white);
+    }
+    .btn.solid-teal { background: var(--teal); border-color: var(--teal); color: var(--white); }
+    .btn.danger { border-color: #DC2626; color: #DC2626; }
+    .btn.danger:hover { background: #FEF2F2; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 55, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      overflow-y: auto;
+      padding: 4vh 16px;
+      z-index: 60;
+    }
+    .modal-overlay.open { display: block; }
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-box.single { grid-template-columns: 1fr; max-width: 520px; }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255,255,255,0.95);
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .modal-gallery {
+      background: #E9EFF6;
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+    }
+    .modal-main-img { flex: 1; min-height: 300px; }
+    .modal-main-img img { width: 100%; height: 100%; max-height: 460px; object-fit: cover; }
+    .modal-thumbs { display: flex; gap: 8px; padding: 10px; background: var(--white); }
+    .modal-thumbs img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 2px solid transparent;
+    }
+    .modal-thumbs img.active { opacity: 1; border-color: var(--tangerine); }
+    .modal-content { padding: 26px; }
+    .modal-tag {
+      display: inline-block;
+      background: rgba(0, 179, 146, 0.14);
+      color: #00826A;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+    }
+    .modal-content h2 { font-size: 24px; color: var(--navy); margin-bottom: 6px; }
+    .modal-price {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: var(--navy);
+      margin: 6px 0 10px;
+    }
+    .modal-price s { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+    .detail-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .detail-box a { color: var(--tangerine); font-weight: 700; text-decoration: underline; }
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 12px 0 4px;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-err {
+      color: #DC2626;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+    .phone-wrap {
+      display: flex;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .phone-wrap:focus-within { border-color: var(--navy); }
+    .phone-prefix {
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      padding: 9px 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+    .phone-wrap input { border: 0; padding: 9px 12px; flex: 1; outline: none; font-size: 14px; }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 68px; }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      border: 0;
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    #captcha-canvas {
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .demo-fill-link {
+      background: none;
+      border: 0;
+      color: var(--teal);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 0;
+      margin-top: 6px;
+    }
+
+    /* ===== AUTH TABS & 6-DIGIT OTP VERIFICATION ===== */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .auth-tabs button {
+      border: 0;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .auth-tabs button.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(15, 37, 55, 0.16);
+    }
+    .otp-demo-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 179, 146, 0.12);
+      border: 1px solid rgba(0, 179, 146, 0.35);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--navy);
+      margin: 10px 0 12px;
+    }
+    .otp-demo-banner strong {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.16em;
+      color: #00826A;
+      font-size: 15px;
+    }
+    .otp-autofill-btn {
+      border: 0;
+      background: var(--teal);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .otp-boxes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .otp-digit {
+      height: 50px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .otp-digit:focus {
+      border-color: var(--tangerine);
+      box-shadow: 0 0 0 3px rgba(255, 94, 26, 0.16);
+    }
+    .otp-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .otp-link-btn {
+      border: 0;
+      background: none;
+      color: var(--tangerine);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 0;
+    }
+    .otp-link-btn:hover { text-decoration: underline; }
+    .otp-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 179, 146, 0.16);
+      color: #007F67;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ===== SLIDE-OVER DRAWER ===== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 55, 0.45);
+      display: none;
+      z-index: 65;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(430px, 100%);
+      background: var(--white);
+      z-index: 70;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
+    }
+    .drawer-panel.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-head h2 { font-size: 20px; color: var(--navy); }
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .list-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .list-row:hover { border-color: var(--navy); }
+    .list-row img { width: 54px; height: 54px; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
+    .list-row-info { flex: 1; min-width: 0; }
+    .list-row-info b { display: block; font-size: 14px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .list-row-info span { font-size: 12.5px; color: var(--muted); }
+    .chat-ctx {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .bubble {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+    .bubble.me {
+      align-self: flex-end;
+      background: var(--navy);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+    .bubble.them {
+      align-self: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-form { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .chat-form input {
+      flex: 1;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .chat-form input:focus { border-color: var(--navy); }
+    .profile-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+    .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .p-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 179, 146, 0.14);
+      color: #007F67;
+    }
+    .p-pill.seller { background: rgba(255, 94, 26, 0.14); color: #C94108; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 95;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1080px) {
+      .cat-strip { grid-template-columns: repeat(4, 1fr); }
+      .trust-strip, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; padding-top: 34px; padding-bottom: 48px; }
+      .hero-visual { display: none; }
+      .market-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; position: static; }
+      .sidebar.open { display: block; }
+      .mobile-filter-btn { display: inline-flex; }
+      .modal-box { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .search-box { order: 9; flex-basis: 100%; }
+    }
+    @media (max-width: 600px) {
+      .cat-strip { grid-template-columns: repeat(2, 1fr); }
+      .trust-strip, .grid-4, .footer-grid { grid-template-columns: 1fr; }
+      .brand-title { font-size: 17px; }
+      .brand-tag { display: none; }
+      .nav-btn span.hide-sm { display: none; }
+      .cta-banner { padding: 24px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY STRIP -->
+  <div class="util-bar">
+    <div class="container">
+      <div>
+        <span class="util-pill">Kolkata Launch</span>
+        <span>Becho Aasani Se, Kharido Jugaad Se.</span>
+      </div>
+      <div>Kolkata Launch · 54+ Verified Local Listings · Free to Start</div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
+        <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Jugaad Bazar Logo">
+          <defs>
+            <linearGradient id="hdr-handle" x1="28" y1="30" x2="72" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9E1B"/>
+              <stop offset="45%" stop-color="#0F2537"/>
+              <stop offset="100%" stop-color="#00B392"/>
+            </linearGradient>
+            <linearGradient id="hdr-orange" x1="20" y1="28" x2="86" y2="82" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9E1B"/>
+              <stop offset="100%" stop-color="#FF5E1A"/>
+            </linearGradient>
+            <linearGradient id="hdr-teal" x1="14" y1="78" x2="84" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0F2537"/>
+              <stop offset="55%" stop-color="#0B6274"/>
+              <stop offset="100%" stop-color="#00B392"/>
+            </linearGradient>
+          </defs>
+          <path d="M35 33C35 17 42 11 50 11C58 11 65 17 65 33" stroke="url(#hdr-handle)" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M22 34H62C74 34 82 41 82 52C82 61 75 67 65 67" stroke="url(#hdr-orange)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 34L18 54" stroke="url(#hdr-orange)" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M34 60C23 60 16 66 16 75C16 84 24 89 34 89C46 89 53 77 60 64C66 53 72 48 78 52" stroke="url(#hdr-teal)" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M53 74C59 84 66 89 75 89C83 89 88 82 88 74C88 65 81 60 71 60" stroke="url(#hdr-teal)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M26 85C35 89 43 84 48 74L60 50C64 41 72 37 79 42" stroke="url(#hdr-orange)" stroke-width="8.5" stroke-linecap="round"/>
+          <polygon points="44,60 32,51 32,69" fill="#00B392"/>
+          <polygon points="58,60 70,51 70,69" fill="#FF5E1A"/>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-title"><span class="grad-jugaad">JUGAAD</span> <span class="grad-bazar">BAZAR</span></span>
+          <span class="brand-tag">BECHO AASANI SE, KHARIDO JUGAAD SE.</span>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <input id="nav-search" type="text" placeholder="Search books, cameras, sofas, laptops, cookers..." oninput="onSearchInput()" aria-label="Search listings" />
+        <button type="button" onclick="scrollToFeed()">Search</button>
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-btn" href="#membership-plans">Plans</a>
+        <button type="button" class="nav-btn" onclick="openWishlistDrawer()" aria-label="Saved items">
+          <span style="color:var(--tangerine)">♥</span>
+          <span class="badge-num" id="wish-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="openMessagesDrawer()" aria-label="Messages">
+          <span class="hide-sm">Messages</span>
+          <span class="badge-num" id="msg-count">0</span>
+        </button>
+        <button type="button" class="nav-btn acc-btn" id="account-btn" onclick="onAccountClick()">Sign In</button>
+        <button type="button" class="sell-cta" onclick="openSellModal()">+ Sell</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">Kolkata's Hyperlocal C2C Marketplace</div>
+        <h1>Give it a <span>second life.</span></h1>
+        <p>Buy and sell pre-owned electronics, college books, furniture, kitchenware, sports gear, and everyday essentials across Kolkata. Free to list, honest condition grades, and instant local chat.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" onclick="scrollToFeed()">Browse 54+ listings</button>
+          <button type="button" class="btn-outline-light" onclick="openSellModal()">Sell something</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="mosaic">
+          <img src="https://images.pexels.com/photos/11264343/pexels-photo-11264343.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Film camera" onerror="this.onerror=null;this.src=makeFallbackSvg('Electronics')" />
+          <img src="https://images.pexels.com/photos/14110168/pexels-photo-14110168.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Leather armchair" onerror="this.onerror=null;this.src=makeFallbackSvg('Furniture')" />
+          <img src="https://images.pexels.com/photos/8545563/pexels-photo-8545563.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Vintage bicycle" onerror="this.onerror=null;this.src=makeFallbackSvg('Sports')" />
+          <img src="https://images.pexels.com/photos/6996347/pexels-photo-6996347.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Stand mixer" onerror="this.onerror=null;this.src=makeFallbackSvg('Kitchen')" />
+        </div>
+        <div class="float-badge fb-left">
+          <b>Free to list in Kolkata</b>
+          <span>Zero commission at launch</span>
+        </div>
+        <div class="float-badge fb-right">
+          <b>54+ local items</b>
+          <span>Across 10 Kolkata areas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CATEGORY CARDS & TRUST PILLARS -->
+  <div class="container">
+    <div class="cat-strip" id="cat-strip"></div>
+    <div class="trust-strip">
+      <div class="trust-item"><span class="trust-dot"></span><div><b>Free Listings</b>No seller fees at launch</div></div>
+      <div class="trust-item"><span class="trust-dot"></span><div><b>Structured Condition</b>Grade &amp; defects disclosed</div></div>
+      <div class="trust-item"><span class="trust-dot"></span><div><b>Direct Offers &amp; Chat</b>Negotiate with locals</div></div>
+      <div class="trust-item"><span class="trust-dot"></span><div><b>Admin Moderation</b>Report suspicious ads</div></div>
+    </div>
+  </div>
+
+  <!-- 5. MAIN MARKETPLACE FEED -->
+  <main class="container">
+    <div class="market-layout" id="market-feed">
+      <aside class="sidebar" id="filter-sidebar">
+        <h3>Category</h3>
+        <div class="check-list" id="filter-cat"></div>
+
+        <h3>Condition</h3>
+        <div class="check-list" id="filter-cond"></div>
+
+        <h3>Area in Kolkata</h3>
+        <select id="filter-loc" class="field-select" onchange="state.loc=this.value; state.page=1; render()">
+          <option value="">All Kolkata areas</option>
+        </select>
+
+        <h3>Max Price</h3>
+        <input type="range" id="filter-price" min="500" max="50000" step="500" value="50000" oninput="state.maxPrice=+this.value; state.page=1; render()" />
+        <div id="filter-price-label" style="font-weight:700;font-size:13.5px;color:var(--tangerine);margin-top:4px">Any price</div>
+
+        <button type="button" class="btn" style="width:100%;margin-top:16px" onclick="clearFilters()">Clear filters</button>
+      </aside>
+
+      <section>
+        <div class="feed-header">
+          <h2><span id="match-count">0</span> listings</h2>
+          <div class="feed-controls">
+            <button type="button" class="btn mobile-filter-btn" onclick="document.getElementById('filter-sidebar').classList.toggle('open')">Filters</button>
+            <select id="sort-select" class="field-select" onchange="state.sort=this.value; state.page=1; render()">
+              <option value="new">Newest</option>
+              <option value="lo">Price: Low to High</option>
+              <option value="hi">Price: High to Low</option>
+              <option value="sv">Biggest Saving</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="pagination-bar" id="pagination-bar"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 6. WHY JUGAAD BAZAR -->
+  <section class="section section-white">
+    <div class="container">
+      <h2 class="section-title">Why Jugaad Bazar</h2>
+      <p class="section-lead">Traditional classifieds and social groups lack structured product details, easy local search, and reliable communication. Jugaad Bazar is built to solve that gap in Kolkata.</p>
+      <div class="grid-3">
+        <div class="info-card"><div class="info-num" style="background:var(--teal)">1</div><h3>Local-First Kolkata</h3><p>Find sellers in Park Street, Salt Lake, New Town, Jadavpur, College Street, and more.</p></div>
+        <div class="info-card"><div class="info-num" style="background:var(--tangerine)">2</div><h3>Simple 60s Listing</h3><p>Add photos, condition, defects, and price in one clean form. Edit or mark sold anytime.</p></div>
+        <div class="info-card"><div class="info-num" style="background:var(--navy)">3</div><h3>Structured Condition</h3><p>Every listing displays a clear condition grade and declared defects so there are no surprises.</p></div>
+        <div class="info-card"><div class="info-num" style="background:var(--purple)">4</div><h3>Transparent Sellers</h3><p>Click any seller's name to view their profile and all other items they are offering.</p></div>
+        <div class="info-card"><div class="info-num" style="background:var(--teal)">5</div><h3>Built-In Chat &amp; Offers</h3><p>Ask questions, negotiate prices, and arrange local pickup directly inside the platform.</p></div>
+        <div class="info-card"><div class="info-num" style="background:var(--amber)">6</div><h3>7 Everyday Categories</h3><p>Electronics, books, furniture, home accessories, kitchen, sports, and more in one place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-lead">Products stay with their owners while Jugaad Bazar connects local buyers and sellers directly.</p>
+      <div class="grid-2">
+        <div class="info-card">
+          <h3 style="margin-bottom:14px">If You're Buying</h3>
+          <ul class="step-list">
+            <li><b>1</b>Browse or filter by category, condition, price, and Kolkata locality.</li>
+            <li><b>2</b>Open any listing to inspect photos, declared defects, and seller profile.</li>
+            <li><b>3</b>Chat with the seller or send a structured price offer.</li>
+            <li><b>4</b>Inspect the item in person and pay directly at pickup.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3 style="margin-bottom:14px">If You're Selling</h3>
+          <ul class="step-list">
+            <li><b>1</b>Sign in with Gmail &amp; +91 mobile verification, then click + Sell.</li>
+            <li><b>2</b>Upload up to 4 photos and fill in price, condition, and defects.</li>
+            <li><b>3</b>Publish instantly to the live Kolkata marketplace feed.</li>
+            <li><b>4</b>Reply to interested buyers and mark the item sold once handed over.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. STAY SAFE -->
+  <section class="section section-white">
+    <div class="container">
+      <h2 class="section-title">Stay Safe</h2>
+      <p class="section-lead">Trust makes second-hand commerce work. Follow these four simple safety rules for every local deal.</p>
+      <div class="grid-4">
+        <div class="info-card"><h3>Inspect First</h3><p>Always see and test the product in person before making any payment.</p></div>
+        <div class="info-card"><h3>Keep Banking Private</h3><p>Never share OTPs, UPI PINs, or sensitive banking details with anyone.</p></div>
+        <div class="info-card"><h3>Meet in Public</h3><p>Choose a busy metro station, café, or well-lit public spot for handover.</p></div>
+        <div class="info-card"><h3>Report Suspicious Ads</h3><p>Tap Report on any questionable listing so our moderation team can review it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. MEMBERSHIP PLANS (MONTHLY & YEARLY FOR BUYERS & SELLERS) -->
+  <section class="section" id="membership-plans" style="scroll-margin-top:86px">
+    <div class="container">
+      <h2 class="section-title">Membership Plans</h2>
+      <p class="section-lead">Start free or unlock early Kolkata deals, verified badges, and promoted boosts with flexible Monthly and Yearly plans for Buyers and Sellers.</p>
+      <div class="mem-controls">
+        <div class="seg-group" role="tablist" aria-label="Membership role">
+          <button type="button" class="seg-btn active" id="mem-role-buyer" onclick="setMemRole('buyer')">For Buyers</button>
+          <button type="button" class="seg-btn" id="mem-role-seller" onclick="setMemRole('seller')">For Sellers</button>
+        </div>
+        <div class="seg-group" role="tablist" aria-label="Billing cycle">
+          <button type="button" class="seg-btn cycle-active" id="mem-cycle-monthly" onclick="setMemCycle('monthly')">Monthly</button>
+          <button type="button" class="seg-btn" id="mem-cycle-yearly" onclick="setMemCycle('yearly')">Yearly <span class="save-pill">Save 20%</span></button>
+        </div>
+      </div>
+      <div class="grid-3" id="membership-grid"></div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ ACCORDION -->
+  <section class="section section-white">
+    <div class="container faq-wrap">
+      <h2 class="section-title" style="text-align:center">Questions, Answered</h2>
+      <p class="section-lead" style="text-align:center;margin-left:auto;margin-right:auto">Quick answers about listing, safety, and memberships on Jugaad Bazar.</p>
+      <details class="faq-item">
+        <summary>Is it free to list an item on Jugaad Bazar?</summary>
+        <p>Yes. Standard listings are 100% free at launch in Kolkata. Optional promoted boosts and Pro Seller plans are available whenever you want extra visibility.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I pay for a pre-owned item?</summary>
+        <p>You negotiate and agree on the price with the seller via in-app chat, then inspect the item and pay directly in person via cash or UPI.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I know an item's real condition?</summary>
+        <p>Every listing includes real photos, a condition grade (New, Like New, Good, Fair), and a dedicated Defects field declared by the seller.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What happens when I report a suspicious listing?</summary>
+        <p>Reported listings go straight to the Admin Review queue (accessible in the footer) where moderators can inspect and either keep or remove them.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 11. BOTTOM CTA BANNER -->
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Something gathering dust at home?</h2>
+        <p>Turn unused items into instant cash and give them a new owner in Kolkata.</p>
+      </div>
+      <button type="button" class="btn-navy" onclick="openSellModal()">+ List an item free</button>
+    </div>
+  </div>
+
+  <!-- 12. BRANDED FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link" style="margin-bottom:10px;cursor:default">
+            <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Jugaad Bazar Footer Logo">
+              <defs>
+                <linearGradient id="ftr-handle" x1="28" y1="30" x2="72" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF9E1B"/>
+                  <stop offset="50%" stop-color="#FF5E1A"/>
+                  <stop offset="100%" stop-color="#00B392"/>
+                </linearGradient>
+                <linearGradient id="ftr-orange" x1="20" y1="28" x2="86" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF9E1B"/>
+                  <stop offset="100%" stop-color="#FF5E1A"/>
+                </linearGradient>
+                <linearGradient id="ftr-teal" x1="14" y1="78" x2="84" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1E4C6A"/>
+                  <stop offset="100%" stop-color="#00B392"/>
+                </linearGradient>
+              </defs>
+              <path d="M35 33C35 17 42 11 50 11C58 11 65 17 65 33" stroke="url(#ftr-handle)" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M22 34H62C74 34 82 41 82 52C82 61 75 67 65 67" stroke="url(#ftr-orange)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 34L18 54" stroke="url(#ftr-orange)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M34 60C23 60 16 66 16 75C16 84 24 89 34 89C46 89 53 77 60 64C66 53 72 48 78 52" stroke="url(#ftr-teal)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M53 74C59 84 66 89 75 89C83 89 88 82 88 74C88 65 81 60 71 60" stroke="url(#ftr-teal)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M26 85C35 89 43 84 48 74L60 50C64 41 72 37 79 42" stroke="url(#ftr-orange)" stroke-width="8.5" stroke-linecap="round"/>
+              <polygon points="44,60 32,51 32,69" fill="#00B392"/>
+              <polygon points="58,60 70,51 70,69" fill="#FF5E1A"/>
+            </svg>
+            <div class="brand-wordmark">
+              <span class="brand-title"><span class="grad-jugaad-dark">JUGAAD</span> <span class="grad-bazar">BAZAR</span></span>
+              <span class="brand-tag" style="color:#6CE4CE">BECHO AASANI SE, KHARIDO JUGAAD SE.</span>
+            </div>
+          </div>
+          <p style="margin-top:8px">Kolkata, West Bengal, India · Consumer-to-Consumer (C2C) Pre-Owned Products Marketplace.</p>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <button type="button" class="footer-link" onclick="jumpCategory('Electronics')">Electronics</button>
+          <button type="button" class="footer-link" onclick="jumpCategory('Books')">Books</button>
+          <button type="button" class="footer-link" onclick="jumpCategory('Furniture')">Furniture</button>
+          <button type="button" class="footer-link" onclick="jumpCategory('Kitchen')">Kitchen</button>
+          <button type="button" class="footer-link" onclick="jumpCategory('Sports')">Sports</button>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <button type="button" class="footer-link" onclick="openSellModal()">Sell an item</button>
+          <button type="button" class="footer-link" onclick="openAccountDrawer()">My Account &amp; Listings</button>
+          <button type="button" class="footer-link" onclick="openWishlistDrawer()">Saved items</button>
+          <a href="#membership-plans">Membership Plans</a>
+        </div>
+        <div>
+          <h4>Project Info</h4>
+          <p style="margin-bottom:8px">BCA Major Project Demo · Techno India University, West Bengal (Batch 2023–2027).</p>
+          <button type="button" class="footer-link" style="color:#6CE4CE;font-weight:700" onclick="openAdminModal()">Admin Review Queue (Demo)</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jugaad Bazar · Becho Aasani Se, Kharido Jugaad Se.</span>
+        <span>Standalone Interactive Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL, DRAWER & TOAST CONTAINERS -->
+  <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+  <div class="drawer-panel" id="drawer-panel"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    'use strict';
+
+    // ===== SAFE STORAGE WITH IN-MEMORY FALLBACK =====
+    const memStore = {};
+    function storeGet(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw !== null) return JSON.parse(raw);
+      } catch (e) { /* sandboxed iframe fallback */ }
+      return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+    }
+    function storeSet(key, val) {
+      memStore[key] = val;
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore quota/sandbox */ }
+    }
+
+    // ===== CONSTANTS & HELPERS =====
+    const $ = (id) => document.getElementById(id);
+    const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+    const px = (id) => 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=700';
+
+    const CAT_COLORS = {
+      'Electronics': '#00B392',
+      'Books': '#0F2537',
+      'Home Accessories': '#FF5E1A',
+      'Furniture': '#6B4FD6',
+      'Kitchen': '#00B392',
+      'Sports': '#0F2537',
+      'Other': '#FF9E1B'
+    };
+
+    const CATEGORIES = [
+      ['Electronics', '#00B392', 'M4 5h16v11H4zM8 20h8M12 16v4'],
+      ['Books', '#0F2537', 'M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z'],
+      ['Home Accessories', '#FF5E1A', 'M3 11l9-7 9 7v9H3zM9 20v-6h6v6'],
+      ['Furniture', '#6B4FD6', 'M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 13h20v4H2zM4 17v3M20 17v3'],
+      ['Kitchen', '#00B392', 'M4 11h16M6 11a6 6 0 0112 0M9 17v3M15 17v3'],
+      ['Sports', '#0F2537', 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 4 3 14 0 18'],
+      ['Other', '#FF9E1B', 'M4 7h16M4 12h16M4 17h10']
+    ];
+    const CONDITIONS = ['New', 'Like New', 'Good', 'Fair'];
+    const LOCATIONS = ['Park Street', 'Salt Lake', 'New Town', 'Ballygunge', 'Behala', 'Howrah', 'Dum Dum', 'Jadavpur', 'Gariahat', 'College Street'];
+    const REPORT_REASONS = ['Prohibited or unsafe item', 'Misleading description or photos', 'Suspected scam', 'Duplicate listing', 'Other'];
+    const SELLER_REPLIES = [
+      'Hi! Yes, this item is still available in Kolkata.',
+      'Thanks for messaging. You can inspect it in person before paying.',
+      'The price is slightly negotiable for a quick local pickup.',
+      'Sure! Which area in Kolkata are you coming from?'
+    ];
+
+    function makeFallbackSvg(cat) {
+      const bg = CAT_COLORS[cat] || '#0F2537';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">' +
+        '<rect width="600" height="450" fill="' + bg + '"/>' +
+        '<circle cx="300" cy="185" r="54" fill="rgba(255,255,255,0.16)"/>' +
+        '<text x="300" y="198" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="34" font-weight="700">JB</text>' +
+        '<text x="300" y="285" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="24" font-weight="700">' + (cat || 'Jugaad Bazar') + '</text>' +
+        '<text x="300" y="318" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="Arial,sans-serif" font-size="14">Jugaad Bazar · Kolkata</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // ===== 54 REALISTIC KOLKATA PRE-OWNED LISTINGS (Compact Array-of-Arrays) =====
+    // [title, category, type, price, origPrice, cond, loc, seller, desc, defects, pexelsId, promoted]
+    const RAW_SEED = [
+      // Electronics (9)
+      ['Nikon FM2 film camera', 'Electronics', 'Used', 12500, 34000, 'Good', 'Park Street', 'Ankita Dey', 'Mechanical SLR with 50mm lens. Light seals replaced and shutter fires cleanly.', 'Small scuff on top plate.', 11264343, true],
+      ['Vinyl turntable with 20 records', 'Electronics', 'Used', 8400, 21000, 'Like New', 'Ballygunge', 'Dev Sen', 'Belt-drive player in great working order with a box of classic vinyl records.', 'None declared', 8336013, false],
+      ['Slim work laptop 8GB RAM', 'Electronics', 'Used', 17500, 52000, 'Good', 'New Town', 'Priya Bose', '5-hour battery backup, 256GB SSD, fresh OS install with original charger.', 'Light scratch near left hinge.', 3847509, true],
+      ['Sony WH-1000XM4 headphones', 'Electronics', 'Used', 11800, 24990, 'Like New', 'Salt Lake', 'Rohan Mitra', 'Active noise cancellation with original carry case and USB-C cable.', 'Light crease on earpads.', 3394650, false],
+      ['iPad 9th Gen 64GB Wi-Fi', 'Electronics', 'Used', 18500, 32900, 'Good', 'Gariahat', 'Sneha Gupta', 'Great for notes and streaming. Tempered glass applied plus magnetic cover.', 'Tiny nick near charging port.', 1334597, false],
+      ['Canon EOS 1500D DSLR kit', 'Electronics', 'Used', 21500, 41995, 'Like New', 'Park Street', 'Ayan Banerjee', '24.1MP DSLR with 18-55mm kit lens, battery charger, and padded camera bag.', 'None declared', 51383, false],
+      ['LG 24-inch IPS monitor', 'Electronics', 'Used', 5400, 12500, 'Good', 'Jadavpur', 'Subham Roy', 'Full HD 75Hz borderless IPS panel with HDMI port and zero dead pixels.', 'Minor scuff on rear panel.', 1714208, false],
+      ['Mechanical gaming keyboard RGB', 'Electronics', 'Used', 1950, 4500, 'Like New', 'New Town', 'Hridam Ghosh', 'Compact 87-key backlit mechanical keyboard with tactile blue switches.', 'None declared', 1772123, false],
+      ['JBL Flip 6 Bluetooth speaker', 'Electronics', 'Used', 4800, 11999, 'Good', 'Dum Dum', 'Tania Dutta', 'Waterproof portable speaker with deep bass and 12-hour playtime.', 'Light mark on fabric mesh.', 1279107, false],
+
+      // Books (8)
+      ['Set of 40 classic paperbacks', 'Books', 'Used', 1800, 8000, 'Good', 'College Street', 'Ishita Roy', 'Fiction, mystery, and poetry collection in one neat box. Great starter library.', 'A few underlined pages.', 20566078, false],
+      ['BCA & Engineering semester textbooks', 'Books', 'Used', 900, 2400, 'Good', 'Gariahat', 'Ritu Das', 'Core DBMS, Operating Systems, and Data Structures textbooks with clean spines.', 'Pencil notes in two chapters.', 9718555, false],
+      ['UPSC & WBCS prep complete set', 'Books', 'Used', 1450, 4200, 'Good', 'College Street', 'Arnab Mukherjee', 'Polity, Modern History, Geography, and solved previous year papers.', 'Highlighted key points.', 159711, false],
+      ['Harry Potter 7-book hardcover box', 'Books', 'Used', 2800, 6999, 'Like New', 'Park Street', 'Meghna Saha', 'Complete Bloomsbury hardcover edition with original collector slipcase.', 'Minor corner wear on box.', 694740, false],
+      ['Bengali Sahitya Samagra collection', 'Books', 'Used', 1100, 2900, 'Good', 'Jadavpur', 'Trisha Das', 'Selected works of Rabindranath Tagore, Satyajit Ray, and Sarat Chandra.', 'Name written on flyleaf.', 256450, false],
+      ['Clean Code & DSA coding bundle', 'Books', 'Used', 1350, 3400, 'Like New', 'Salt Lake', 'Koushik Sen', 'Essential software engineering and interview prep books for CS students.', 'None declared', 1181671, false],
+      ['Medical NEET reference guides', 'Books', 'Used', 950, 2600, 'Fair', 'Howrah', 'Suman Mondal', 'Biology, Physics, and Organic Chemistry MCQ banks with formula sheets.', 'Dog-eared corners on Bio Vol 1.', 267586, false],
+      ['Graphic novel & manga 12-pack', 'Books', 'New', 1600, 3600, 'New', 'Dum Dum', 'Sneha Paul', 'Crisp unread manga volumes received as a duplicate birthday gift.', 'None declared', 3747468, false],
+
+      // Home Accessories (7)
+      ['Brass vintage desk lamp', 'Home Accessories', 'Used', 1300, 3800, 'Fair', 'Jadavpur', 'Kabir Ghosh', 'Warm LED bulb included, heavy weighted base, and smooth toggle switch.', 'Small dent on base rim.', 5824536, false],
+      ['Hand-painted ceramic vase', 'Home Accessories', 'New', 900, 1500, 'New', 'Ballygunge', 'Noor Ahmed', '30 cm artisan floral ceramic vase. Never used, still in protective box.', 'None declared', 36312202, false],
+      ['Full-length teak wall mirror', 'Home Accessories', 'Used', 2600, 6200, 'Good', 'Gariahat', 'Aditi Chatterjee', '5.5 ft solid teak-framed dressing mirror with rear wall-mount hooks.', 'Tiny scratch on lower frame.', 6585757, false],
+      ['Handwoven jute area rug 5x7ft', 'Home Accessories', 'Used', 2100, 5200, 'Like New', 'Salt Lake', 'Poulomi Ray', 'Natural braided Bengal jute rug. Freshly cleaned, pet-free home.', 'None declared', 6489107, false],
+      ['Terracotta planter set of 6', 'Home Accessories', 'Used', 650, 1500, 'Good', 'Howrah', 'Bikramjit Pal', 'Breathable clay balcony pots with drainage holes and matching saucers.', 'Light water mineral marks.', 4503273, false],
+      ['Warm LED floor standing lamp', 'Home Accessories', 'Used', 1850, 4400, 'Like New', 'Park Street', 'Sohini Bose', 'Linen drum shade on a matte-black tripod stand for cozy room lighting.', 'None declared', 2082087, false],
+      ['Framed Kolkata tram art prints (set of 3)', 'Home Accessories', 'New', 1200, 2500, 'New', 'College Street', 'Rakesh Verma', 'A3 archival prints of vintage Kolkata trams in black wooden frames.', 'None declared', 1571460, false],
+
+      // Furniture (8)
+      ['Tan leather armchair', 'Furniture', 'Used', 9800, 26000, 'Good', 'Howrah', 'Rahul Chatterjee', 'Deep-buttoned lounge chair with solid teak legs and soft leather finish.', 'Natural light patina on arms.', 14110168, false],
+      ['Solid teak study table with drawers', 'Furniture', 'Used', 4900, 12500, 'Good', 'Jadavpur', 'Hridam Ghosh', 'Spacious study desk with two lockable drawers. Moving-out sale.', 'Minor edge wear on corner.', 1957477, false],
+      ['Ergonomic mesh office chair', 'Furniture', 'Used', 3400, 8500, 'Like New', 'New Town', 'Anirban Sen', 'Adjustable lumbar support, pneumatic height lift, and smooth caster wheels.', 'None declared', 1957478, false],
+      ['3-seater fabric sofa set', 'Furniture', 'Used', 13500, 32000, 'Good', 'Salt Lake', 'Debashis Roy', 'Charcoal grey high-density foam sofa with washable cushion covers.', 'Light pilling on right arm.', 1866149, false],
+      ['4-shelf engineered wood bookshelf', 'Furniture', 'Used', 3200, 7800, 'Like New', 'College Street', 'Nandini Das', 'Walnut-finish open bookcase holding 100+ books with zero wobble.', 'None declared', 2067569, false],
+      ['Queen size wooden bed frame', 'Furniture', 'Used', 11500, 28000, 'Good', 'Behala', 'Sujit Chakraborty', 'Solid Sheesham wood frame with under-bed storage boxes. Easy to assemble.', 'Minor scuff on footboard.', 164595, false],
+      ['Foldable dining table (4-seater)', 'Furniture', 'Used', 6800, 16500, 'Good', 'Ballygunge', 'Sampa Ghosh', 'Space-saving drop-leaf wooden dining table with 4 cushioned chairs.', 'Small scratch on one leg.', 1080696, false],
+      ['Shoe rack cabinet with cushioned seat', 'Furniture', 'Used', 2200, 5500, 'Good', 'Dum Dum', 'Pratik Dutta', 'Holds 15 pairs of shoes neatly with a padded top bench for entryway.', 'Bottom magnet slightly loose.', 667838, false],
+
+      // Kitchen (7)
+      ['Turquoise stand mixer with whisk', 'Kitchen', 'Used', 3200, 9000, 'Good', 'Salt Lake', 'Meera Banerjee', '6-speed baking mixer with glass bowl, dough hook, and whisk attachment.', 'Minor wear on whisk.', 6996347, false],
+      ['5L stainless steel pressure cooker', 'Kitchen', 'Used', 650, 1600, 'Good', 'Behala', 'Samir Paul', 'Heavy induction-friendly base, new rubber gasket installed last month.', 'Light heat tint on base.', 18789103, false],
+      ['Philips 4.1L digital air fryer', 'Kitchen', 'Like New', 4600, 9995, 'Like New', 'New Town', 'Shreya Roy', 'Rapid Air technology with digital touch presets. Used fewer than 10 times.', 'Outer carton slightly dented.', 6489663, false],
+      ['Prestige 3-burner glass gas stove', 'Kitchen', 'Used', 2400, 6200, 'Good', 'Jadavpur', 'Soham Mondal', 'Toughened black glass top with brass burners and spill-proof trays.', 'Normal use marks on grates.', 4259140, false],
+      ['IFB 20L solo microwave oven', 'Kitchen', 'Used', 3600, 7990, 'Good', 'Gariahat', 'Rina Sen', 'Clean cavity, intact glass turntable, heats evenly. Upgraded to convection.', 'Slight yellowing on handle.', 5824883, false],
+      ['Cast iron dosa tawa & kadai set', 'Kitchen', 'Used', 1150, 2600, 'Good', 'Howrah', 'Barnali Das', 'Pre-seasoned heavy cast iron cookware pair, naturally non-stick.', 'None declared', 4109998, false],
+      ['Espresso & filter coffee maker', 'Kitchen', 'Like New', 2900, 6500, 'Like New', 'Park Street', 'Vikramjit Bose', 'Compact 4-cup espresso machine with milk frother wand and glass carafe.', 'None declared', 302899, false],
+
+      // Sports (7)
+      ['Adjustable iron dumbbell pair 10kg', 'Sports', 'Used', 1800, 4200, 'Good', 'Dum Dum', 'Arjun Saha', 'Cast-iron plates with spin-lock collars. Great for compact home workouts.', 'Paint chip on one collar.', 669580, false],
+      ['Vintage roadster bicycle with basket', 'Sports', 'Used', 6200, 15000, 'Fair', 'Salt Lake', 'Samir Paul', 'Classic steel frame with front basket and rear carrier. Smooth ride.', 'Rear tyre tread is worn.', 8545563, false],
+      ['Yonex graphite badminton rackets (pair)', 'Sports', 'Used', 1650, 3800, 'Like New', 'Ballygunge', 'Ananya Sen', 'Lightweight carbon-graphite frames with fresh grips and full zip cover.', 'None declared', 3660204, false],
+      ['English willow cricket bat + kit bag', 'Sports', 'Used', 3200, 7500, 'Good', 'Behala', 'Rishi Banerjee', 'Full-size knocked-in bat with toe guard, batting gloves, and padded bag.', 'Normal ball marks on face.', 3628912, false],
+      ['Foldable home treadmill motorized', 'Sports', 'Used', 14500, 34000, 'Good', 'New Town', 'Sourav Ghosh', '2HP motor, LCD speed/calorie console, folds vertically to save space.', 'Minor scuff on side rail.', 1954524, false],
+      ['Anti-slip 6mm TPE yoga mat & blocks', 'Sports', 'New', 750, 1699, 'New', 'Gariahat', 'Koyel Mitra', 'Dual-tone cushioning mat with alignment lines, carry strap, and 2 foam blocks.', 'None declared', 4056723, false],
+      ['Cosco size-5 football & pump kit', 'Sports', 'Used', 550, 1250, 'Good', 'Jadavpur', 'Neelabh Roy', 'Hand-stitched match football with dual-action hand pump and extra needles.', 'Light grass scuffs.', 46798, false],
+
+      // Other (8)
+      ['Acoustic guitar with padded gig bag', 'Other', 'Used', 5600, 13000, 'Like New', 'Dum Dum', 'Arjun Saha', 'Spruce top cutaway acoustic guitar with fresh bronze strings and bag.', 'None declared', 7558112, false],
+      ['American Tourister 65L hard-shell trolley', 'Other', 'Used', 2800, 7200, 'Good', 'Salt Lake', 'Pallavi Ghosh', '360-degree spinner wheels, TSA lock, lightweight polycarbonate shell.', 'Airport handling scuffs.', 1008155, false],
+      ['Casio 61-key digital synthesizer', 'Other', 'Used', 6800, 14500, 'Good', 'College Street', 'Sagnik Das', 'Touch-responsive keys with Indian rhythms, adapter, and foldable X-stand.', 'Faint sticker mark on side.', 164743, false],
+      ['Baby stroller foldable lightweight', 'Other', 'Used', 3100, 7800, 'Like New', 'Ballygunge', 'Oindrila Sen', 'One-hand fold stroller with canopy, 5-point harness, and storage basket.', 'None declared', 3933275, false],
+      ['Bosch 12V cordless power drill kit', 'Other', 'Used', 3400, 7499, 'Good', 'Howrah', 'Souvik Paul', 'Rechargeable lithium-ion drill with charger, carry case, and 20 drill bits.', 'Light dust on case.', 162553, false],
+      ['4-person waterproof camping tent', 'Other', 'Used', 2500, 5800, 'Good', 'Park Street', 'Tirtha Mukherjee', 'Easy pop-up dome tent with rainfly, fiberglass poles, and carry sleeve.', 'Used twice; clean fabric.', 2398220, false],
+      ['Singer portable electric sewing machine', 'Other', 'Used', 4200, 9500, 'Good', 'Behala', 'Mousumi Sen', '12 built-in stitch patterns with foot pedal and bobbin accessory kit.', 'Minor wear on foot pedal.', 461035, false],
+      ['Royal Enfield riding helmet & gloves', 'Other', 'Like New', 2100, 4800, 'Like New', 'New Town', 'Dipankar Das', 'ISI-certified full-face matte helmet (size L) with knuckle-guard gloves.', 'Light scratch on visor edge.', 1119796, false]
+    ];
+
+    function buildSeedListings() {
+      return RAW_SEED.map((r, i) => ({
+        id: 1001 + i,
+        ts: 2000000 - i * 100,
+        title: r[0],
+        category: r[1],
+        type: r[2],
+        price: r[3],
+        orig: r[4],
+        cond: r[5],
+        loc: r[6],
+        seller: r[7],
+        desc: r[8],
+        defects: r[9],
+        imgs: [px(r[10])],
+        promoted: !!r[11],
+        sold: false,
+        reports: 0,
+        removed: false
+      }));
+    }
+
+    // ===== MEMBERSHIP DATA =====
+    const MEMBERSHIP_DATA = {
+      buyer: [
+        {
+          id: 'buyer-basic', name: 'Buyer Basic', popular: false, ribbonText: '',
+          monthly: 0, yearly: 0, yearlyOrig: 0,
+          features: [
+            'Browse all 54+ Kolkata local listings',
+            'Direct seller chat & offer negotiation',
+            'Save unlimited favourite items',
+            'Report suspicious listings anytime'
+          ]
+        },
+        {
+          id: 'buyer-plus', name: 'Buyer Plus', popular: true, ribbonText: 'Most Popular',
+          monthly: 99, yearly: 950, yearlyOrig: 1188,
+          features: [
+            '2-hour early access to fresh Kolkata deals',
+            'Instant price-drop alerts on saved items',
+            'Verified Buyer trust badge in seller chats',
+            'Priority support on reported listing disputes'
+          ]
+        },
+        {
+          id: 'buyer-pro', name: 'Buyer Pro', popular: false, ribbonText: '',
+          monthly: 199, yearly: 1910, yearlyOrig: 2388,
+          features: [
+            'Everything included in Buyer Plus',
+            '2 free quality-check inspection passes/month',
+            'Zero convenience fee on future online pay',
+            'Dedicated Kolkata handover assistance'
+          ]
+        }
+      ],
+      seller: [
+        {
+          id: 'seller-starter', name: 'Seller Starter', popular: false, ribbonText: '',
+          monthly: 0, yearly: 0, yearlyOrig: 0,
+          features: [
+            'Up to 5 active listings at zero cost',
+            'Upload up to 4 compressed photos per ad',
+            'Built-in buyer chat & offer tools',
+            'Edit price or mark sold anytime'
+          ]
+        },
+        {
+          id: 'seller-growth', name: 'Seller Growth', popular: true, ribbonText: 'Best Value',
+          monthly: 149, yearly: 1430, yearlyOrig: 1788,
+          features: [
+            'Up to 25 active listings simultaneously',
+            '3 Promoted Listings/month (top of feed)',
+            'Verified Seller badge on all ads',
+            'Priority placement in Kolkata area search'
+          ]
+        },
+        {
+          id: 'seller-pro', name: 'Seller Pro / Reseller', popular: false, ribbonText: '',
+          monthly: 299, yearly: 2870, yearlyOrig: 3588,
+          features: [
+            'Unlimited active listings across categories',
+            '10 Promoted Listings/month included',
+            'Featured Kolkata Reseller storefront tag',
+            'Listing views & buyer enquiry analytics'
+          ]
+        }
+      ]
+    };
+
+    const DEFAULT_ACCOUNTS = [
+      {
+        name: 'Ankita Dey',
+        gmail: 'ankita.dey@gmail.com',
+        mobile: '9830123456',
+        password: 'jugaad2026'
+      }
+    ];
+
+    // ===== APP STATE =====
+    let items = storeGet('jb_items_v5', null);
+    if (!Array.isArray(items) || items.length < 50) {
+      items = buildSeedListings();
+      storeSet('jb_items_v5', items);
+    }
+    let accounts = storeGet('jb_accounts_v5', null);
+    if (!Array.isArray(accounts) || !accounts.length) {
+      accounts = DEFAULT_ACCOUNTS.slice();
+      storeSet('jb_accounts_v5', accounts);
+    }
+    let wishlist = storeGet('jb_wish_v5', []);
+    let messages = storeGet('jb_msgs_v5', {});
+    let user = storeGet('jb_user_v5', null);
+
+    const state = {
+      cats: [],
+      conds: [],
+      loc: '',
+      maxPrice: 50000,
+      q: '',
+      sort: 'new',
+      page: 1,
+      perPage: 12,
+      showAll: false,
+      activeChatId: null,
+      pendingAction: null,
+      sellPhotos: [],
+      captchaCode: '',
+      authMode: 'login', // 'login' | 'signup'
+      authStep: 'form',  // 'form' | 'otp'
+      pendingAuthUser: null,
+      otpCode: '',
+      otpTimer: 0,
+      otpInterval: null,
+      memRole: 'buyer',
+      memCycle: 'monthly'
+    };
+
+    function persist() {
+      storeSet('jb_items_v5', items);
+      storeSet('jb_accounts_v5', accounts);
+      storeSet('jb_wish_v5', wishlist);
+      storeSet('jb_msgs_v5', messages);
+      storeSet('jb_user_v5', user);
+    }
+
+    const liveItems = () => items.filter((i) => !i.removed);
+    const findItem = (id) => items.find((i) => i.id == id);
+    const isOwner = (i) => !!(user && i.seller === user.name);
+    const savePct = (i) => (i.orig > i.price ? Math.round((1 - i.price / i.orig) * 100) : 0);
+
+    // ===== TOAST =====
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    // ===== NAVIGATION & FILTERS =====
+    function scrollToFeed() {
+      $('market-feed').scrollIntoView({ behavior: 'smooth' });
+    }
+    function onSearchInput() {
+      state.q = ($('nav-search').value || '').trim().toLowerCase();
+      state.page = 1;
+      render();
+    }
+    function pickCatCard(cat) {
+      state.cats = (state.cats.length === 1 && state.cats[0] === cat) ? [] : [cat];
+      state.page = 1;
+      render();
+      if (state.cats.length) scrollToFeed();
+    }
+    function jumpCategory(cat) {
+      state.cats = [cat];
+      state.page = 1;
+      render();
+      scrollToFeed();
+    }
+    function toggleArrayFilter(arr, val) {
+      const idx = arr.indexOf(val);
+      if (idx < 0) arr.push(val); else arr.splice(idx, 1);
+      state.page = 1;
+      render();
+    }
+    function clearFilters() {
+      state.cats = [];
+      state.conds = [];
+      state.loc = '';
+      state.maxPrice = 50000;
+      state.q = '';
+      state.page = 1;
+      $('filter-loc').value = '';
+      $('filter-price').value = 50000;
+      $('nav-search').value = '';
+      render();
+    }
+    function toggleWish(id) {
+      if (wishlist.includes(id)) wishlist = wishlist.filter((x) => x !== id);
+      else wishlist.push(id);
+      persist();
+      render();
+    }
+    function requireAuth(cb) {
+      if (user) cb();
+      else openAuthModal(cb);
+    }
+
+    // ===== MAIN RENDER =====
+    function render() {
+      const all = liveItems();
+
+      // Category cards
+      $('cat-strip').innerHTML = CATEGORIES.map(([name, col, path]) => {
+        const count = all.filter((i) => i.category === name && !i.sold).length;
+        const active = state.cats.length === 1 && state.cats[0] === name;
+        return '<button type="button" class="cat-card ' + (active ? 'active' : '') + '" onclick="pickCatCard(\'' + name + '\')">' +
+          '<span class="cat-icon" style="background:' + col + '"><svg viewBox="0 0 24 24"><path d="' + path + '"/></svg></span>' +
+          '<b>' + name + '</b><small>' + count + (count === 1 ? ' listing' : ' listings') + '</small></button>';
+      }).join('');
+
+      // Sidebar category checkboxes
+      $('filter-cat').innerHTML = CATEGORIES.map(([name]) => {
+        const count = all.filter((i) => i.category === name).length;
+        const checked = state.cats.includes(name) ? 'checked' : '';
+        return '<label><input type="checkbox" ' + checked + ' onchange="toggleArrayFilter(state.cats,\'' + name + '\')" />' +
+          name + '<small>' + count + '</small></label>';
+      }).join('');
+
+      // Sidebar condition checkboxes
+      $('filter-cond').innerHTML = CONDITIONS.map((c) => {
+        const checked = state.conds.includes(c) ? 'checked' : '';
+        return '<label><input type="checkbox" ' + checked + ' onchange="toggleArrayFilter(state.conds,\'' + c + '\')" />' + c + '</label>';
+      }).join('');
+
+      // Area dropdown
+      const locEl = $('filter-loc');
+      if (locEl.options.length < 2) {
+        locEl.innerHTML = '<option value="">All Kolkata areas</option>' +
+          LOCATIONS.map((l) => '<option value="' + l + '">' + l + '</option>').join('');
+      }
+      locEl.value = state.loc;
+      $('filter-price-label').textContent = state.maxPrice >= 50000 ? 'Any price' : 'Up to ' + fmtINR(state.maxPrice);
+
+      // Filter & sort
+      let filtered = all.filter((i) =>
+        (!state.cats.length || state.cats.includes(i.category)) &&
+        (!state.conds.length || state.conds.includes(i.cond)) &&
+        (!state.loc || i.loc === state.loc) &&
+        (state.maxPrice >= 50000 || i.price <= state.maxPrice) &&
+        (!state.q || (i.title + ' ' + i.desc + ' ' + i.category + ' ' + i.loc + ' ' + i.seller).toLowerCase().includes(state.q))
+      );
+
+      filtered.sort((a, b) => {
+        if (a.sold !== b.sold) return a.sold - b.sold;
+        const ap = a.promoted && !a.sold ? 1 : 0;
+        const bp = b.promoted && !b.sold ? 1 : 0;
+        if (ap !== bp) return bp - ap;
+        if (state.sort === 'lo') return a.price - b.price;
+        if (state.sort === 'hi') return b.price - a.price;
+        if (state.sort === 'sv') return savePct(b) - savePct(a);
+        return b.ts - a.ts;
+      });
+
+      $('match-count').textContent = filtered.length;
+
+      // Pagination slice
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const visible = state.showAll
+        ? filtered
+        : filtered.slice((state.page - 1) * state.perPage, state.page * state.perPage);
+
+      $('product-grid').innerHTML = visible.length
+        ? visible.map((i) => {
+            const pct = savePct(i);
+            const fb = makeFallbackSvg(i.category);
+            return '<article class="p-card" onclick="openDetailModal(' + i.id + ')">' +
+              '<div class="p-img-wrap">' +
+                '<img loading="lazy" src="' + i.imgs[0] + '" alt="' + esc(i.title) + '" onerror="this.onerror=null;this.src=\'' + fb + '\'" />' +
+                '<span class="p-badge ' + (i.type === 'Used' ? 'used' : '') + '">' + esc(i.type) + '</span>' +
+                (i.promoted && !i.sold ? '<span class="p-promo">Promoted</span>' : '') +
+                (pct > 0 && !i.sold ? '<span class="p-save-pct">' + pct + '% off</span>' : '') +
+                (i.sold ? '<div class="p-sold-overlay">SOLD</div>' : '') +
+              '</div>' +
+              '<button type="button" class="p-wish-btn" aria-label="Save item" onclick="event.stopPropagation();toggleWish(' + i.id + ')">' + (wishlist.includes(i.id) ? '♥' : '♡') + '</button>' +
+              '<div class="p-body">' +
+                '<div class="p-price">' + fmtINR(i.price) + (i.orig > i.price ? '<s>' + fmtINR(i.orig) + '</s>' : '') + '</div>' +
+                '<h3 class="p-title">' + esc(i.title) + '</h3>' +
+                '<div class="p-meta">' + esc(i.cond) + ' · ' + esc(i.loc) + '</div>' +
+              '</div></article>';
+          }).join('')
+        : '<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted)">No listings match your filters. Try clearing a filter or list the item yourself.</div>';
+
+      // Pagination bar
+      const pagEl = $('pagination-bar');
+      if (filtered.length <= state.perPage) {
+        pagEl.innerHTML = '';
+      } else {
+        let btns = '';
+        if (!state.showAll) {
+          for (let p = 1; p <= totalPages; p++) {
+            btns += '<button type="button" class="page-btn ' + (p === state.page ? 'active' : '') + '" onclick="goPage(' + p + ')">' + p + '</button>';
+          }
+        }
+        btns += '<button type="button" class="page-btn show-all ' + (state.showAll ? 'active' : '') + '" onclick="toggleShowAll()">' +
+          (state.showAll ? 'Paginate (12/page)' : 'Show All (' + filtered.length + ')') + '</button>';
+        pagEl.innerHTML = btns;
+      }
+
+      // Header counters & Account button
+      $('wish-count').textContent = wishlist.length;
+      $('msg-count').textContent = Object.values(messages).filter((m) => m.length > 0).length;
+      const accBtn = $('account-btn');
+      if (user) {
+        const first = esc(user.name.split(' ')[0]);
+        const hasPaid = (user.buyerPlan && user.buyerPlan.price > 0) || (user.sellerPlan && user.sellerPlan.price > 0);
+        accBtn.innerHTML = first + (hasPaid ? ' <span class="plan-chip">PRO</span>' : '');
+      } else {
+        accBtn.textContent = 'Sign In';
+      }
+
+      renderMembership();
+    }
+
+    function goPage(p) {
+      state.page = p;
+      render();
+      scrollToFeed();
+    }
+    function toggleShowAll() {
+      state.showAll = !state.showAll;
+      state.page = 1;
+      render();
+    }
+
+    // ===== MODAL & DRAWER SHELLS =====
+    function openModal(html, single) {
+      const box = $('modal-box');
+      box.className = 'modal-box' + (single ? ' single' : '');
+      box.innerHTML = '<button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">×</button>' + html;
+      $('modal-overlay').classList.add('open');
+    }
+    function closeModal() {
+      clearOtpTimer();
+      $('modal-overlay').classList.remove('open');
+    }
+    function openDrawer(title, bodyHtml) {
+      state.activeChatId = null;
+      $('drawer-panel').innerHTML =
+        '<div class="drawer-head"><h2>' + esc(title) + '</h2><button type="button" class="btn" style="padding:5px 11px" onclick="closeDrawer()">×</button></div>' +
+        bodyHtml;
+      $('drawer-backdrop').classList.add('open');
+      $('drawer-panel').classList.add('open');
+    }
+    function closeDrawer() {
+      state.activeChatId = null;
+      $('drawer-backdrop').classList.remove('open');
+      $('drawer-panel').classList.remove('open');
+    }
+
+    // ===== PRODUCT DETAIL & SELLER PROFILE =====
+    function switchThumb(el, src) {
+      const main = $('detail-main-img');
+      if (main) main.src = src;
+      document.querySelectorAll('.modal-thumbs img').forEach((im) => im.classList.toggle('active', im === el));
+    }
+    function openDetailModal(id) {
+      const i = findItem(id);
+      if (!i) return;
+      const mine = isOwner(i);
+      const pct = savePct(i);
+      const fb = makeFallbackSvg(i.category);
+
+      let actions = '';
+      if (mine) {
+        actions = '<button type="button" class="btn" onclick="openEditPriceModal(' + id + ')">Edit Price</button>' +
+          '<button type="button" class="btn" onclick="toggleSold(' + id + ')">' + (i.sold ? 'Relist' : 'Mark as Sold') + '</button>' +
+          (i.promoted ? '' : '<button type="button" class="btn solid-orange" onclick="promoteItem(' + id + ')">Promote ₹49 (Demo)</button>') +
+          '<button type="button" class="btn danger" onclick="openConfirmRemove(' + id + ')">Remove</button>';
+      } else {
+        actions = (i.sold
+          ? '<button type="button" class="btn" disabled>Sold</button>'
+          : '<button type="button" class="btn solid-orange" onclick="requireAuth(()=>openChatDrawer(' + id + '))">Chat with Seller</button>' +
+            '<button type="button" class="btn" onclick="requireAuth(()=>openOfferModal(' + id + '))">Make Offer</button>') +
+          '<button type="button" class="btn" onclick="toggleWish(' + id + ');openDetailModal(' + id + ')">' + (wishlist.includes(id) ? '♥ Saved' : '♡ Save') + '</button>' +
+          '<button type="button" class="btn" onclick="openReportModal(' + id + ')">Report</button>';
+      }
+
+      const thumbs = i.imgs.length > 1
+        ? '<div class="modal-thumbs">' + i.imgs.map((src, idx) =>
+            '<img class="' + (idx === 0 ? 'active' : '') + '" src="' + src + '" alt="" onclick="switchThumb(this,\'' + src + '\')" onerror="this.onerror=null;this.src=\'' + fb + '\'" />'
+          ).join('') + '</div>'
+        : '';
+
+      openModal(
+        '<div class="modal-gallery">' +
+          '<div class="modal-main-img"><img id="detail-main-img" src="' + i.imgs[0] + '" alt="' + esc(i.title) + '" onerror="this.onerror=null;this.src=\'' + fb + '\'" /></div>' +
+          thumbs +
+        '</div>' +
+        '<div class="modal-content">' +
+          '<span class="modal-tag">' + esc(i.category) + ' · ' + esc(i.type) + (pct > 0 ? ' · Save ' + pct + '%' : '') + '</span>' +
+          '<h2>' + esc(i.title) + '</h2>' +
+          '<div class="modal-price">' + fmtINR(i.price) + (i.orig > i.price ? '<s>' + fmtINR(i.orig) + '</s>' : '') + '</div>' +
+          '<p style="color:var(--muted);font-size:14.5px">' + esc(i.desc) + '</p>' +
+          '<div class="detail-box">' +
+            '<b>Condition:</b> ' + esc(i.cond) + '<br/>' +
+            '<b>Declared Defects:</b> ' + esc(i.defects || 'None declared') + '<br/>' +
+            '<b>Kolkata Area:</b> ' + esc(i.loc) + '<br/>' +
+            '<b>Seller:</b> <a href="#" onclick="openSellerModal(\'' + esc(i.seller).replace(/'/g, "\\'") + '\');return false">' + esc(i.seller) + '</a>' + (mine ? ' (you)' : '') +
+          '</div>' +
+          '<div class="btn-row">' + actions + '</div>' +
+        '</div>',
+        false
+      );
+    }
+
+    function openSellerModal(sellerName) {
+      const list = liveItems().filter((i) => i.seller === sellerName);
+      openModal(
+        '<div class="modal-content">' +
+          '<span class="modal-tag">Seller Profile</span>' +
+          '<h2>' + esc(sellerName) + '</h2>' +
+          '<p style="color:var(--muted);font-size:14px;margin-bottom:14px">' + list.length + ' listing' + (list.length === 1 ? '' : 's') + ' in Kolkata</p>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto">' +
+            list.map((x) => {
+              const fb = makeFallbackSvg(x.category);
+              return '<div class="list-row" onclick="openDetailModal(' + x.id + ')">' +
+                '<img src="' + x.imgs[0] + '" alt="" onerror="this.onerror=null;this.src=\'' + fb + '\'" />' +
+                '<div class="list-row-info"><b>' + esc(x.title) + '</b><span>' + fmtINR(x.price) + ' · ' + esc(x.cond) + ' · ' + esc(x.loc) + (x.sold ? ' · SOLD' : '') + '</span></div></div>';
+            }).join('') +
+          '</div>' +
+        '</div>',
+        true
+      );
+    }
+
+    // ===== OWNER ACTIONS (CUSTOM MODALS, NO NATIVE CONFIRM) =====
+    function openEditPriceModal(id) {
+      const i = findItem(id);
+      if (!i) return;
+      openModal(
+        '<div class="modal-content">' +
+          '<h2>Edit Price</h2>' +
+          '<p style="color:var(--muted);font-size:14px">' + esc(i.title) + '</p>' +
+          '<label class="form-label" for="edit-price-val">New Price (₹)</label>' +
+          '<input id="edit-price-val" class="field-input" type="number" min="1" value="' + i.price + '" />' +
+          '<div class="btn-row"><button type="button" class="btn solid-orange" onclick="saveNewPrice(' + id + ')">Save Price</button><button type="button" class="btn" onclick="openDetailModal(' + id + ')">Cancel</button></div>' +
+        '</div>',
+        true
+      );
+    }
+    function saveNewPrice(id) {
+      const v = +$('edit-price-val').value;
+      if (!v || v < 1) { showToast('Please enter a valid price.'); return; }
+      findItem(id).price = v;
+      persist();
+      closeModal();
+      render();
+      showToast('Price updated to ' + fmtINR(v) + '.');
+    }
+    function toggleSold(id) {
+      const i = findItem(id);
+      i.sold = !i.sold;
+      persist();
+      closeModal();
+      render();
+      showToast(i.sold ? 'Listing marked as sold.' : 'Listing is live again.');
+    }
+    function promoteItem(id) {
+      const i = findItem(id);
+      i.promoted = true;
+      persist();
+      closeModal();
+      render();
+      showToast('Promoted for ₹49 (Demo)! It now appears at the top.');
+    }
+    function openConfirmRemove(id) {
+      const i = findItem(id);
+      openModal(
+        '<div class="modal-content">' +
+          '<h2>Remove Listing?</h2>' +
+          '<p style="color:var(--muted);font-size:14.5px;margin-top:6px">Are you sure you want to remove <b>' + esc(i.title) + '</b> from the marketplace?</p>' +
+          '<div class="btn-row"><button type="button" class="btn danger" onclick="confirmRemoveItem(' + id + ')">Yes, Remove</button><button type="button" class="btn" onclick="openDetailModal(' + id + ')">Cancel</button></div>' +
+        '</div>',
+        true
+      );
+    }
+    function confirmRemoveItem(id) {
+      findItem(id).removed = true;
+      persist();
+      closeModal();
+      render();
+      showToast('Listing removed.');
+    }
+
+    // ===== REPORT & OFFER =====
+    function openReportModal(id) {
+      openModal(
+        '<div class="modal-content">' +
+          '<h2>Report Listing</h2>' +
+          '<p style="color:var(--muted);font-size:14px">Tell us what looks wrong. Our moderation team reviews every report.</p>' +
+          '<label class="form-label" for="report-reason">Reason</label>' +
+          '<select id="report-reason" class="field-select">' + REPORT_REASONS.map((r) => '<option>' + r + '</option>').join('') + '</select>' +
+          '<div class="btn-row"><button type="button" class="btn solid-orange" onclick="submitReport(' + id + ')">Submit Report</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div>' +
+        '</div>',
+        true
+      );
+    }
+    function submitReport(id) {
+      const i = findItem(id);
+      i.reports = (i.reports || 0) + 1;
+      persist();
+      closeModal();
+      showToast('Report submitted. Check Admin Review Queue in the footer.');
+    }
+    function openOfferModal(id) {
+      const i = findItem(id);
+      openModal(
+        '<div class="modal-content">' +
+          '<h2>Make an Offer</h2>' +
+          '<p style="color:var(--muted);font-size:14px">Asking ' + fmtINR(i.price) + ' for ' + esc(i.title) + '</p>' +
+          '<label class="form-label" for="offer-amt">Your Offer (₹)</label>' +
+          '<input id="offer-amt" class="field-input" type="number" min="1" value="' + Math.round(i.price * 0.85) + '" />' +
+          '<label class="form-label" for="offer-msg">Message</label>' +
+          '<textarea id="offer-msg" class="field-textarea" rows="3">Hi, is this still available for pickup in ' + esc(i.loc) + '?</textarea>' +
+          '<div class="btn-row"><button type="button" class="btn solid-orange" onclick="submitOffer(' + id + ')">Send Offer</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div>' +
+        '</div>',
+        true
+      );
+    }
+    function submitOffer(id) {
+      const amt = +$('offer-amt').value;
+      const msg = ($('offer-msg').value || '').trim();
+      if (!amt || amt < 1) { showToast('Enter a valid offer amount.'); return; }
+      pushMessage(id, 'me', 'Offer: ' + fmtINR(amt) + (msg ? ' · ' + msg : ''));
+      closeModal();
+      openChatDrawer(id);
+      scheduleSellerReply(id, 'Thanks for your offer of ' + fmtINR(amt) + '! Let me check and confirm pickup timing.');
+    }
+
+    // ===== NON-INTERRUPTING CHAT DRAWER =====
+    function pushMessage(id, from, text) {
+      if (!messages[id]) messages[id] = [];
+      messages[id].push({ from, text, ts: Date.now() });
+      persist();
+      $('msg-count').textContent = Object.values(messages).filter((m) => m.length > 0).length;
+    }
+    function appendBubble(from, text) {
+      const log = $('chat-log');
+      if (!log) return;
+      const empty = log.querySelector('.chat-empty');
+      if (empty) empty.remove();
+      const div = document.createElement('div');
+      div.className = 'bubble ' + from;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+    function scheduleSellerReply(id, customText) {
+      setTimeout(() => {
+        const reply = customText || SELLER_REPLIES[Math.floor(Math.random() * SELLER_REPLIES.length)];
+        pushMessage(id, 'them', reply);
+        if (state.activeChatId === id) {
+          appendBubble('them', reply);
+        }
+      }, 1100);
+    }
+    function openChatDrawer(id) {
+      const i = findItem(id);
+      if (!i) return;
+      const thread = messages[id] || [];
+      openDrawer('Chat with ' + i.seller,
+        '<div class="chat-ctx"><b>' + esc(i.title) + '</b> · ' + fmtINR(i.price) + ' · ' + esc(i.loc) + '</div>' +
+        '<div class="drawer-list" id="chat-log">' +
+          (thread.length
+            ? thread.map((m) => '<div class="bubble ' + m.from + '">' + esc(m.text) + '</div>').join('')
+            : '<p class="chat-empty" style="color:var(--muted);font-size:14px">Say hi and ask about condition, price, or pickup in Kolkata.</p>') +
+        '</div>' +
+        '<form class="chat-form" onsubmit="sendChatMsg(event,' + id + ')">' +
+          '<input id="chat-input" type="text" placeholder="Type a message..." autocomplete="off" />' +
+          '<button type="submit" class="btn solid-navy">Send</button>' +
+        '</form>'
+      );
+      state.activeChatId = id;
+      setTimeout(() => {
+        const log = $('chat-log');
+        if (log) log.scrollTop = log.scrollHeight;
+        const inp = $('chat-input');
+        if (inp) inp.focus();
+      }, 40);
+    }
+    function sendChatMsg(e, id) {
+      e.preventDefault();
+      const inp = $('chat-input');
+      const text = (inp.value || '').trim();
+      if (!text) return;
+      pushMessage(id, 'me', text);
+      appendBubble('me', text);
+      inp.value = '';
+      inp.focus();
+      scheduleSellerReply(id);
+    }
+
+    // ===== WISHLIST, MESSAGES INBOX & ACCOUNT DRAWERS =====
+    function openWishlistDrawer() {
+      const saved = wishlist.map((id) => findItem(id)).filter((i) => i && !i.removed);
+      openDrawer('Saved Items (' + saved.length + ')',
+        '<div class="drawer-list">' +
+          (saved.length
+            ? saved.map((i) => {
+                const fb = makeFallbackSvg(i.category);
+                return '<div class="list-row" onclick="closeDrawer();openDetailModal(' + i.id + ')">' +
+                  '<img src="' + i.imgs[0] + '" alt="" onerror="this.onerror=null;this.src=\'' + fb + '\'" />' +
+                  '<div class="list-row-info"><b>' + esc(i.title) + '</b><span>' + fmtINR(i.price) + ' · ' + esc(i.loc) + '</span></div></div>';
+              }).join('')
+            : '<p style="color:var(--muted);font-size:14px;padding:20px 0">Tap ♡ on any listing to save it here.</p>') +
+        '</div>'
+      );
+    }
+    function openMessagesDrawer() {
+      requireAuth(() => {
+        const ids = Object.keys(messages).filter((k) => messages[k].length && findItem(k));
+        openDrawer('Messages (' + ids.length + ')',
+          '<div class="drawer-list">' +
+            (ids.length
+              ? ids.map((k) => {
+                  const i = findItem(k);
+                  const last = messages[k][messages[k].length - 1];
+                  const fb = makeFallbackSvg(i.category);
+                  return '<div class="list-row" onclick="openChatDrawer(' + i.id + ')">' +
+                    '<img src="' + i.imgs[0] + '" alt="" onerror="this.onerror=null;this.src=\'' + fb + '\'" />' +
+                    '<div class="list-row-info"><b>' + esc(i.title) + '</b><span>' + esc(last.text).slice(0, 48) + '</span></div></div>';
+                }).join('')
+              : '<p style="color:var(--muted);font-size:14px;padding:20px 0">No conversations yet. Open a listing and tap Chat with Seller.</p>') +
+          '</div>'
+        );
+      });
+    }
+    function onAccountClick() {
+      if (user) openAccountDrawer();
+      else openAuthModal(null);
+    }
+    function openAccountDrawer() {
+      requireAuth(() => {
+        const mine = liveItems().filter(isOwner);
+        const bPlan = user.buyerPlan ? user.buyerPlan.name + ' (' + user.buyerPlan.cycle + ')' : 'Buyer Basic';
+        const sPlan = user.sellerPlan ? user.sellerPlan.name + ' (' + user.sellerPlan.cycle + ')' : 'Seller Starter';
+        openDrawer('My Account & Listings',
+          '<div class="profile-card">' +
+            '<b style="font-size:15.5px;color:var(--navy)">' + esc(user.name) + '</b>' +
+            (user.verifiedOtp ? '<span class="otp-verified-badge">✓ OTP Verified</span>' : '') + '<br/>' +
+            '<span style="color:var(--muted)">✉ ' + esc(user.gmail) + '</span><br/>' +
+            '<span style="color:var(--muted)">📱 +91 ' + esc(user.mobile) + '</span>' +
+            '<div class="profile-badges">' +
+              '<span class="p-pill">Buyer: ' + esc(bPlan) + '</span>' +
+              '<span class="p-pill seller">Seller: ' + esc(sPlan) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="drawer-list">' +
+            (mine.length
+              ? mine.map((i) => {
+                  const fb = makeFallbackSvg(i.category);
+                  return '<div class="list-row" onclick="closeDrawer();openDetailModal(' + i.id + ')">' +
+                    '<img src="' + i.imgs[0] + '" alt="" onerror="this.onerror=null;this.src=\'' + fb + '\'" />' +
+                    '<div class="list-row-info"><b>' + esc(i.title) + '</b><span>' + fmtINR(i.price) + (i.sold ? ' · Sold' : i.promoted ? ' · Promoted' : ' · Live') + '</span></div></div>';
+                }).join('')
+              : '<p style="color:var(--muted);font-size:14px;padding:12px 0">You have not posted any listings yet.</p>') +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn solid-orange" style="flex:1" onclick="closeDrawer();openSellModal()">+ New Listing</button>' +
+            '<button type="button" class="btn" onclick="signOut()">Sign Out</button>' +
+          '</div>'
+        );
+      });
+    }
+    function signOut() {
+      user = null;
+      persist();
+      closeDrawer();
+      render();
+      showToast('Signed out.');
+    }
+
+    // ===== UPGRADED LOG IN / SIGN UP MODAL WITH 6-DIGIT OTP VERIFICATION =====
+    function clearOtpTimer() {
+      if (state.otpInterval) {
+        clearInterval(state.otpInterval);
+        state.otpInterval = null;
+      }
+    }
+
+    function generateOtpCode() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function drawCaptcha() {
+      const canvas = $('captcha-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      state.captchaCode = code;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#F7F9FC';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const palette = ['#0F2537', '#FF5E1A', '#00B392', '#6B4FD6'];
+      for (let i = 0; i < 5; i++) {
+        ctx.strokeStyle = palette[i % palette.length] + '40';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.stroke();
+      }
+      for (let i = 0; i < 30; i++) {
+        ctx.fillStyle = palette[i % palette.length] + '55';
+        ctx.beginPath();
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < code.length; i++) {
+        ctx.save();
+        const x = 18 + i * 25;
+        const y = 31 + (Math.random() * 6 - 3);
+        ctx.translate(x, y);
+        ctx.rotate((Math.random() * 0.36) - 0.18);
+        ctx.font = '800 22px Montserrat, Arial, sans-serif';
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.fillText(code[i], 0, 0);
+        ctx.restore();
+      }
+    }
+
+    function togglePasswordVis() {
+      const inp = $('auth-pw');
+      const btn = $('auth-pw-btn');
+      if (!inp || !btn) return;
+      const hide = inp.type === 'password';
+      inp.type = hide ? 'text' : 'password';
+      btn.textContent = hide ? 'Hide' : 'Show';
+    }
+
+    function switchAuthMode(mode) {
+      clearOtpTimer();
+      state.authMode = mode;
+      state.authStep = 'form';
+      renderAuthModalContent();
+    }
+
+    function quickFillDemo() {
+      if (state.authMode === 'login') {
+        $('auth-identifier').value = '9830123456';
+        $('auth-pw').value = 'jugaad2026';
+        $('auth-captcha').value = state.captchaCode;
+      } else {
+        $('auth-name').value = 'Hridam Ghosh';
+        $('auth-gmail').value = 'hridam.ghosh@gmail.com';
+        $('auth-mobile').value = '9830654321';
+        $('auth-pw').value = 'jugaad2026';
+        $('auth-captcha').value = state.captchaCode;
+      }
+      showToast('Demo credentials & captcha filled! Click Send 6-Digit OTP.');
+    }
+
+    function openAuthModal(cb) {
+      state.pendingAction = cb || null;
+      state.authMode = 'login';
+      state.authStep = 'form';
+      state.pendingAuthUser = null;
+      renderAuthModalContent();
+    }
+
+    function renderAuthModalContent() {
+      const isLogin = state.authMode === 'login';
+      const tabsHtml =
+        '<div class="auth-tabs" role="tablist">' +
+          '<button type="button" class="' + (isLogin ? 'active' : '') + '" onclick="switchAuthMode(\'login\')">Log In</button>' +
+          '<button type="button" class="' + (!isLogin ? 'active' : '') + '" onclick="switchAuthMode(\'signup\')">Sign Up</button>' +
+        '</div>';
+
+      if (state.authStep === 'form') {
+        const fieldsHtml = isLogin
+          ? '<label class="form-label" for="auth-identifier">Gmail Address or 10-Digit Mobile *</label>' +
+            '<input id="auth-identifier" class="field-input" type="text" placeholder="ankita.dey@gmail.com or 9830123456" />' +
+            '<div class="field-err" id="err-identifier"></div>'
+          : '<label class="form-label" for="auth-name">Full Name *</label>' +
+            '<input id="auth-name" class="field-input" type="text" placeholder="e.g. Hridam Ghosh" />' +
+            '<div class="field-err" id="err-name"></div>' +
+            '<label class="form-label" for="auth-gmail">Gmail Address *</label>' +
+            '<input id="auth-gmail" class="field-input" type="email" placeholder="yourname@gmail.com" />' +
+            '<div class="field-err" id="err-gmail"></div>' +
+            '<label class="form-label" for="auth-mobile">Mobile Number (OTP sent here) *</label>' +
+            '<div class="phone-wrap"><span class="phone-prefix">+91</span><input id="auth-mobile" type="tel" maxlength="10" placeholder="9830654321" oninput="this.value=this.value.replace(/[^0-9]/g,\'\')" /></div>' +
+            '<div class="field-err" id="err-mobile"></div>';
+
+        openModal(
+          '<div class="modal-content">' +
+            tabsHtml +
+            '<h2>' + (isLogin ? 'Welcome back' : 'Create your account') + '</h2>' +
+            '<p style="color:var(--muted);font-size:13.5px">' +
+              (isLogin
+                ? 'Log in with your Gmail or +91 mobile number and verify via 6-digit OTP.'
+                : 'Sign up with Gmail, +91 mobile, password, and 6-digit OTP verification.') +
+            '</p>' +
+            '<button type="button" class="demo-fill-link" onclick="quickFillDemo()">⚡ Quick Fill Demo Credentials</button>' +
+            fieldsHtml +
+            '<label class="form-label" for="auth-pw">Password (min 6 characters) *</label>' +
+            '<div class="pw-wrap"><input id="auth-pw" class="field-input" type="password" placeholder="Enter password" /><button type="button" id="auth-pw-btn" class="pw-toggle" onclick="togglePasswordVis()">Show</button></div>' +
+            '<div class="field-err" id="err-pw"></div>' +
+            '<label class="form-label" for="auth-captcha">Security Captcha *</label>' +
+            '<div class="captcha-row"><canvas id="captcha-canvas" width="176" height="44"></canvas><button type="button" class="btn" style="padding:8px 12px" onclick="drawCaptcha()">↻ Refresh</button></div>' +
+            '<input id="auth-captcha" class="field-input" type="text" maxlength="6" placeholder="Type the 6 characters above" onkeydown="if(event.key===\'Enter\') submitAuthStep1()" />' +
+            '<div class="field-err" id="err-captcha"></div>' +
+            '<div class="btn-row"><button type="button" class="btn solid-orange" style="flex:1" onclick="submitAuthStep1()">Send 6-Digit OTP →</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div>' +
+          '</div>',
+          true
+        );
+        setTimeout(() => {
+          drawCaptcha();
+          const first = $(isLogin ? 'auth-identifier' : 'auth-name');
+          if (first) first.focus();
+        }, 30);
+      } else {
+        const p = state.pendingAuthUser;
+        openModal(
+          '<div class="modal-content">' +
+            tabsHtml +
+            '<span class="modal-tag">Step 2 of 2 · OTP Verification</span>' +
+            '<h2>Verify 6-Digit OTP</h2>' +
+            '<p style="color:var(--muted);font-size:13.5px">Enter the 6-digit code sent to <b>+91 ' + esc(p.mobile) + '</b> &amp; <b>' + esc(p.gmail) + '</b>.</p>' +
+            '<div class="otp-demo-banner">' +
+              '<span>Demo OTP: <strong id="demo-otp-val">' + esc(state.otpCode) + '</strong></span>' +
+              '<button type="button" class="otp-autofill-btn" onclick="autoFillOtp()">Auto-Fill</button>' +
+            '</div>' +
+            '<label class="form-label">Enter 6-Digit OTP</label>' +
+            '<div class="otp-boxes" onpaste="handleOtpPaste(event)">' +
+              [0, 1, 2, 3, 4, 5].map((idx) =>
+                '<input id="otp-' + idx + '" class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit ' + (idx + 1) + '" oninput="handleOtpInput(' + idx + ',this)" onkeydown="handleOtpKeydown(' + idx + ',event)" />'
+              ).join('') +
+            '</div>' +
+            '<div class="otp-meta-row">' +
+              '<span id="otp-timer-wrap">Resend OTP in <b>' + state.otpTimer + 's</b></span>' +
+              '<button type="button" class="otp-link-btn" onclick="backToAuthStep1()">← Edit Details</button>' +
+            '</div>' +
+            '<div class="field-err" id="err-otp"></div>' +
+            '<div class="btn-row"><button type="button" class="btn solid-orange" style="flex:1" onclick="verifyOtpSubmit()">Verify OTP &amp; ' + (isLogin ? 'Log In' : 'Create Account') + '</button></div>' +
+          '</div>',
+          true
+        );
+        startOtpCountdown();
+        setTimeout(() => { if ($('otp-0')) $('otp-0').focus(); }, 30);
+      }
+    }
+
+    function submitAuthStep1() {
+      const cap = ($('auth-captcha').value || '').trim().toUpperCase();
+      const pw = $('auth-pw').value || '';
+      ['err-identifier', 'err-name', 'err-gmail', 'err-mobile', 'err-pw', 'err-captcha'].forEach((id) => {
+        if ($(id)) $(id).textContent = '';
+      });
+
+      if (!cap || cap !== state.captchaCode.toUpperCase()) {
+        $('err-captcha').textContent = 'Captcha mismatch. Please enter the new code.';
+        drawCaptcha();
+        $('auth-captcha').value = '';
+        return;
+      }
+
+      if (state.authMode === 'login') {
+        const rawId = ($('auth-identifier').value || '').trim().toLowerCase();
+        const digits = rawId.replace(/\D/g, '');
+        const matched = accounts.find((a) =>
+          (a.gmail.toLowerCase() === rawId || a.mobile === digits) && a.password === pw
+        );
+        if (!matched) {
+          $('err-identifier').textContent = 'Invalid Gmail/Mobile or password. Use "Quick Fill Demo" or Sign Up.';
+          return;
+        }
+        state.pendingAuthUser = { ...matched, isNew: false };
+      } else {
+        const name = ($('auth-name').value || '').trim();
+        const gmail = ($('auth-gmail').value || '').trim().toLowerCase();
+        const mobile = ($('auth-mobile').value || '').trim();
+        let ok = true;
+        if (name.length < 2) { $('err-name').textContent = 'Enter your full name (at least 2 characters).'; ok = false; }
+        if (!/^[a-z0-9._%+-]+@gmail\.com$/i.test(gmail)) { $('err-gmail').textContent = 'Enter a valid @gmail.com address.'; ok = false; }
+        if (!/^[6-9]\d{9}$/.test(mobile)) { $('err-mobile').textContent = 'Enter a valid 10-digit Indian mobile number.'; ok = false; }
+        if (pw.length < 6) { $('err-pw').textContent = 'Password must be at least 6 characters.'; ok = false; }
+        if (!ok) return;
+
+        const exists = accounts.some((a) => a.gmail.toLowerCase() === gmail || a.mobile === mobile);
+        if (exists) {
+          $('err-gmail').textContent = 'An account with this Gmail or mobile already exists. Please Log In.';
+          return;
+        }
+        state.pendingAuthUser = { name, gmail, mobile, password: pw, isNew: true };
+      }
+
+      state.otpCode = generateOtpCode();
+      state.otpTimer = 30;
+      state.authStep = 'otp';
+      renderAuthModalContent();
+      showToast('Demo OTP sent: ' + state.otpCode);
+    }
+
+    function startOtpCountdown() {
+      clearOtpTimer();
+      const updateUI = () => {
+        const wrap = $('otp-timer-wrap');
+        if (!wrap) { clearOtpTimer(); return; }
+        if (state.otpTimer > 0) {
+          wrap.innerHTML = 'Resend OTP in <b>' + state.otpTimer + 's</b>';
+        } else {
+          wrap.innerHTML = '<button type="button" class="otp-link-btn" onclick="resendOtp()">Resend OTP</button>';
+          clearOtpTimer();
+        }
+      };
+      updateUI();
+      state.otpInterval = setInterval(() => {
+        state.otpTimer = Math.max(0, state.otpTimer - 1);
+        updateUI();
+      }, 1000);
+    }
+
+    function resendOtp() {
+      if (state.otpTimer > 0) return;
+      state.otpCode = generateOtpCode();
+      state.otpTimer = 30;
+      if ($('demo-otp-val')) $('demo-otp-val').textContent = state.otpCode;
+      for (let i = 0; i < 6; i++) { if ($('otp-' + i)) $('otp-' + i).value = ''; }
+      if ($('err-otp')) $('err-otp').textContent = '';
+      startOtpCountdown();
+      showToast('New Demo OTP sent: ' + state.otpCode);
+      if ($('otp-0')) $('otp-0').focus();
+    }
+
+    function autoFillOtp() {
+      state.otpCode.split('').forEach((d, idx) => {
+        if ($('otp-' + idx)) $('otp-' + idx).value = d;
+      });
+      if ($('err-otp')) $('err-otp').textContent = '';
+    }
+
+    function handleOtpInput(idx, el) {
+      el.value = el.value.replace(/[^0-9]/g, '').slice(-1);
+      if ($('err-otp')) $('err-otp').textContent = '';
+      if (el.value && idx < 5 && $('otp-' + (idx + 1))) {
+        $('otp-' + (idx + 1)).focus();
+      }
+    }
+
+    function handleOtpKeydown(idx, e) {
+      if (e.key === 'Backspace' && !$('otp-' + idx).value && idx > 0) {
+        $('otp-' + (idx - 1)).focus();
+      } else if (e.key === 'Enter') {
+        verifyOtpSubmit();
+      }
+    }
+
+    function handleOtpPaste(e) {
+      e.preventDefault();
+      const pasted = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+      if (!pasted) return;
+      pasted.split('').forEach((d, idx) => {
+        if ($('otp-' + idx)) $('otp-' + idx).value = d;
+      });
+      const target = $('otp-' + Math.min(pasted.length, 5));
+      if (target) target.focus();
+    }
+
+    function backToAuthStep1() {
+      clearOtpTimer();
+      state.authStep = 'form';
+      renderAuthModalContent();
+    }
+
+    function verifyOtpSubmit() {
+      let entered = '';
+      for (let i = 0; i < 6; i++) entered += ($('otp-' + i)?.value || '');
+      if (entered.length < 6) {
+        $('err-otp').textContent = 'Please enter all 6 digits of your OTP.';
+        return;
+      }
+      if (entered !== state.otpCode) {
+        $('err-otp').textContent = 'Incorrect OTP. Please check the code and try again.';
+        return;
+      }
+
+      const p = state.pendingAuthUser;
+      if (p.isNew) {
+        accounts.push({ name: p.name, gmail: p.gmail, mobile: p.mobile, password: p.password });
+      }
+      user = {
+        name: p.name,
+        gmail: p.gmail,
+        mobile: p.mobile,
+        verifiedOtp: true,
+        buyerPlan: { id: 'buyer-basic', name: 'Buyer Basic', cycle: 'Monthly', price: 0 },
+        sellerPlan: { id: 'seller-starter', name: 'Seller Starter', cycle: 'Monthly', price: 0 }
+      };
+      persist();
+      closeModal();
+      render();
+      showToast('OTP verified! Welcome, ' + user.name + '.');
+      if (state.pendingAction) {
+        const fn = state.pendingAction;
+        state.pendingAction = null;
+        fn();
+      }
+    }
+
+    // ===== SELL AN ITEM MODAL =====
+    function openSellModal() {
+      requireAuth(() => {
+        state.sellPhotos = [];
+        openModal(
+          '<div class="modal-content">' +
+            '<span class="modal-tag">Free Kolkata Listing</span>' +
+            '<h2>Sell an Item</h2>' +
+            '<label class="form-label" for="sell-photos">Photos (up to 4)</label>' +
+            '<input id="sell-photos" class="field-input" type="file" accept="image/*" multiple onchange="handleSellPhotos(this)" />' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px">' +
+              '<span id="sell-photo-status" style="font-size:12.5px;color:var(--muted)">No photos selected yet.</span>' +
+              '<button type="button" class="demo-fill-link" style="margin:0" onclick="useSamplePhoto()">+ Use Sample Photo (Demo)</button>' +
+            '</div>' +
+
+            '<label class="form-label" for="sell-title">Title *</label>' +
+            '<input id="sell-title" class="field-input" type="text" placeholder="e.g. Solid teak study table" />' +
+
+            '<div class="form-row-2">' +
+              '<div><label class="form-label" for="sell-cat">Category</label><select id="sell-cat" class="field-select">' + CATEGORIES.map(([n]) => '<option>' + n + '</option>').join('') + '</select></div>' +
+              '<div><label class="form-label" for="sell-type">Type</label><select id="sell-type" class="field-select"><option>Used</option><option>New</option></select></div>' +
+            '</div>' +
+
+            '<div class="form-row-2">' +
+              '<div><label class="form-label" for="sell-price">Price (₹) *</label><input id="sell-price" class="field-input" type="number" min="1" placeholder="2500" /></div>' +
+              '<div><label class="form-label" for="sell-orig">Original Price (optional)</label><input id="sell-orig" class="field-input" type="number" min="0" placeholder="6000" /></div>' +
+            '</div>' +
+
+            '<div class="form-row-2">' +
+              '<div><label class="form-label" for="sell-cond">Condition</label><select id="sell-cond" class="field-select">' + CONDITIONS.map((c) => '<option ' + (c === 'Good' ? 'selected' : '') + '>' + c + '</option>').join('') + '</select></div>' +
+              '<div><label class="form-label" for="sell-loc">Area in Kolkata</label><select id="sell-loc" class="field-select">' + LOCATIONS.map((l) => '<option>' + l + '</option>').join('') + '</select></div>' +
+            '</div>' +
+
+            '<label class="form-label" for="sell-defects">Declared Defects</label>' +
+            '<input id="sell-defects" class="field-input" type="text" placeholder="None, or describe any minor wear" />' +
+
+            '<label class="form-label" for="sell-desc">Description</label>' +
+            '<textarea id="sell-desc" class="field-textarea" rows="3" placeholder="Share age, accessories included, and pickup preference..."></textarea>' +
+
+            '<div class="btn-row"><button type="button" class="btn solid-orange" style="flex:1" onclick="publishListing()">Publish Listing</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div>' +
+          '</div>',
+          true
+        );
+      });
+    }
+
+    async function handleSellPhotos(el) {
+      const files = Array.from(el.files || []).slice(0, 4);
+      state.sellPhotos = [];
+      for (const f of files) {
+        try { state.sellPhotos.push(await resizeImage(f)); } catch (e) { /* skip invalid */ }
+      }
+      $('sell-photo-status').textContent = state.sellPhotos.length
+        ? state.sellPhotos.length + ' photo' + (state.sellPhotos.length > 1 ? 's' : '') + ' ready'
+        : 'No photos selected yet.';
+    }
+
+    function resizeImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 760 / Math.max(img.width, img.height));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * scale);
+          cv.height = Math.round(img.height * scale);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          resolve(cv.toDataURL('image/jpeg', 0.78));
+        };
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    function useSamplePhoto() {
+      const cat = $('sell-cat') ? $('sell-cat').value : 'Electronics';
+      state.sellPhotos = [makeFallbackSvg(cat)];
+      $('sell-photo-status').textContent = '1 sample demo photo ready';
+      showToast('Sample demo photo attached!');
+    }
+
+    function publishListing() {
+      const title = ($('sell-title').value || '').trim();
+      const price = +$('sell-price').value;
+      if (!title) { showToast('Please add a listing title.'); return; }
+      if (!price || price < 1) { showToast('Please enter a valid price.'); return; }
+      if (!state.sellPhotos.length) { showToast('Add a photo or click "+ Use Sample Photo (Demo)".'); return; }
+
+      const newItem = {
+        id: Date.now(),
+        ts: Date.now(),
+        title,
+        category: $('sell-cat').value,
+        type: $('sell-type').value,
+        price,
+        orig: +$('sell-orig').value || 0,
+        cond: $('sell-cond').value,
+        loc: $('sell-loc').value,
+        seller: user.name,
+        desc: ($('sell-desc').value || '').trim() || 'No additional description provided.',
+        defects: ($('sell-defects').value || '').trim() || 'None declared',
+        imgs: state.sellPhotos.slice(),
+        promoted: false,
+        sold: false,
+        reports: 0,
+        removed: false
+      };
+      items.unshift(newItem);
+      persist();
+      clearFilters();
+      closeModal();
+      showToast('Your listing is now live in Kolkata!');
+      scrollToFeed();
+    }
+
+    // ===== MEMBERSHIP PLANS =====
+    function setMemRole(role) {
+      state.memRole = role;
+      $('mem-role-buyer').classList.toggle('active', role === 'buyer');
+      $('mem-role-seller').classList.toggle('active', role === 'seller');
+      renderMembership();
+    }
+    function setMemCycle(cycle) {
+      state.memCycle = cycle;
+      $('mem-cycle-monthly').classList.toggle('cycle-active', cycle === 'monthly');
+      $('mem-cycle-yearly').classList.toggle('cycle-active', cycle === 'yearly');
+      renderMembership();
+    }
+    function renderMembership() {
+      const grid = $('membership-grid');
+      if (!grid) return;
+      const role = state.memRole;
+      const cycle = state.memCycle;
+      const plans = MEMBERSHIP_DATA[role];
+      const activeObj = user ? (role === 'buyer' ? user.buyerPlan : user.sellerPlan) : null;
+
+      grid.innerHTML = plans.map((p) => {
+        const price = cycle === 'monthly' ? p.monthly : p.yearly;
+        const period = cycle === 'monthly' ? '/month' : '/year';
+        const isCurrent = !!(activeObj && activeObj.id === p.id && (price === 0 || activeObj.cycle.toLowerCase() === cycle));
+        const strike = (cycle === 'yearly' && p.yearlyOrig > p.yearly)
+          ? '<span class="plan-strike">' + fmtINR(p.yearlyOrig) + '</span>'
+          : '';
+        const ribbon = isCurrent
+          ? '<span class="plan-ribbon active-rib">Current Plan</span>'
+          : (p.ribbonText ? '<span class="plan-ribbon">' + esc(p.ribbonText) + '</span>' : '');
+
+        return '<div class="plan-card ' + (isCurrent ? 'is-active' : (p.popular ? 'popular' : '')) + '">' +
+          ribbon +
+          '<h3 class="plan-name">' + esc(p.name) + '</h3>' +
+          '<div class="plan-price-row">' +
+            '<span class="plan-price">' + fmtINR(price) + '</span>' +
+            '<span class="plan-period">' + period + '</span>' +
+            strike +
+          '</div>' +
+          '<ul class="plan-features">' + p.features.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
+          '<button type="button" class="btn ' + (isCurrent ? 'solid-teal' : (p.popular ? 'solid-orange' : 'solid-navy')) + '" ' +
+            (isCurrent ? 'disabled' : 'onclick="activatePlan(\'' + role + '\',\'' + p.id + '\')"') + '>' +
+            (isCurrent ? '✓ Current Plan' : 'Activate Plan') +
+          '</button>' +
+        '</div>';
+      }).join('');
+    }
+    function activatePlan(role, planId) {
+      requireAuth(() => {
+        const plan = MEMBERSHIP_DATA[role].find((p) => p.id === planId);
+        if (!plan) return;
+        const cycleLabel = state.memCycle === 'monthly' ? 'Monthly' : 'Yearly';
+        const price = state.memCycle === 'monthly' ? plan.monthly : plan.yearly;
+        const payload = { id: plan.id, name: plan.name, cycle: cycleLabel, price };
+        if (role === 'buyer') user.buyerPlan = payload;
+        else user.sellerPlan = payload;
+        persist();
+        render();
+        showToast(plan.name + ' (' + cycleLabel + ') activated on your account!');
+      });
+    }
+
+    // ===== ADMIN MODERATION MODAL =====
+    function openAdminModal() {
+      const flagged = items.filter((i) => !i.removed && i.reports > 0);
+      openModal(
+        '<div class="modal-content">' +
+          '<span class="modal-tag">Admin Review (Demo)</span>' +
+          '<h2>Reported Listings (' + flagged.length + ')</h2>' +
+          '<p style="color:var(--muted);font-size:14px;margin-bottom:14px">Review buyer reports. Keep valid listings or remove policy violators.</p>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto">' +
+            (flagged.length
+              ? flagged.map((i) => {
+                  const fb = makeFallbackSvg(i.category);
+                  return '<div class="list-row" style="cursor:default">' +
+                    '<img src="' + i.imgs[0] + '" alt="" onerror="this.onerror=null;this.src=\'' + fb + '\'" />' +
+                    '<div class="list-row-info"><b>' + esc(i.title) + '</b><span>' + i.reports + ' report' + (i.reports > 1 ? 's' : '') + ' · ' + esc(i.seller) + '</span></div>' +
+                    '<button type="button" class="btn solid-teal" style="padding:6px 10px;font-size:12px" onclick="adminKeep(' + i.id + ')">Keep</button>' +
+                    '<button type="button" class="btn danger" style="padding:6px 10px;font-size:12px" onclick="adminRemove(' + i.id + ')">Remove</button>' +
+                  '</div>';
+                }).join('')
+              : '<p style="color:var(--muted);font-size:14px;padding:12px 0">No reported listings right now. Open any item and click Report to test.</p>') +
+          '</div>' +
+          '<div class="btn-row" style="border-top:1px solid var(--line);padding-top:14px">' +
+            '<button type="button" class="btn" onclick="resetDemoData()">Reset Demo Data (54 Items)</button>' +
+            '<button type="button" class="btn solid-navy" onclick="closeModal()">Done</button>' +
+          '</div>' +
+        '</div>',
+        true
+      );
+    }
+    function adminKeep(id) {
+      findItem(id).reports = 0;
+      persist();
+      render();
+      openAdminModal();
+      showToast('Listing approved and kept live.');
+    }
+    function adminRemove(id) {
+      findItem(id).removed = true;
+      persist();
+      render();
+      openAdminModal();
+      showToast('Reported listing removed.');
+    }
+    function resetDemoData() {
+      items = buildSeedListings();
+      wishlist = [];
+      messages = {};
+      persist();
+      clearFilters();
+      closeModal();
+      showToast('Demo data reset to all 54 Kolkata listings.');
+    }
+
+    // ===== KEYBOARD ESCAPE & INITIALIZATION =====
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeDrawer();
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', render);
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>
